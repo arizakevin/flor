@@ -1,0 +1,28 @@
+{
+  "name": "Flor Logo Icons",
+  "description": "Generated icon files for Flor app",
+  "sizes": [
+    16,
+    32,
+    48,
+    64,
+    96,
+    128,
+    192,
+    256,
+    512
+  ],
+  "formats": [
+    "svg",
+    "html"
+  ],
+  "colors": {
+    "primary": "hsl(230 76% 59%)",
+    "white": "white"
+  },
+  "usage": {
+    "favicon": "logo-icon-16x16.html or favicon.svg",
+    "app_icon": "logo-icon-192x192.html or logo-icon-512.svg",
+    "general": "logo-icon.svg"
+  }
+}

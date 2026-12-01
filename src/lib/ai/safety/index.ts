@@ -1,0 +1,10 @@
+export { classifyInput, checkOutput, capReply, hasPhoneNumber } from "./classify";
+export { guardInput, guardOutput, extractChildText, withRiskCheck, replyForRisk } from "./guard";
+export { riskCheck, parseRiskLabel, shouldRiskCheck, clearRiskCache, RISK_PROMPT, RISK_TIMEOUT_MS } from "./risk";
+export type { RiskResult } from "./risk";
+export type { GuardContext } from "./guard";
+export { safetyReply, outputFallback } from "./replies";
+export { useSafetyLog } from "./log";
+export type { SafetyEntry } from "./log";
+export type { SafetyCategory, OutputIssue, Pronouns } from "./types";
+export { applySoftLine, needsSoftLine, pointsToGrownUp, resetSoftLine, forceSoftLine, SOFT_LINE } from "./soft";

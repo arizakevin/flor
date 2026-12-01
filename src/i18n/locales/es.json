@@ -1,0 +1,914 @@
+{
+  "appName": "Flor",
+  "welcome": "¡Hola! Soy Flor. ¡Puedo charlar, jugar y aprender contigo!",
+  "audio": {
+    "mute": "Silenciar a Flor",
+    "unmute": "Activar sonido de Flor"
+  },
+  "auth": {
+    "success": "Éxito",
+    "childNamePlaceholder": "Ingresa el nombre del niño",
+    "pronounsShe": "Ella/La",
+    "pronounsHe": "Él/El",
+    "pronounsThey": "Ellos/Las (para grupos/aulas)",
+    "skipPronouns": "Omitir pronombres",
+    "skipPronounsDescription": "Flor usará lenguaje neutral",
+    "skipName": "Omitir nombre",
+    "skipNameDescription": "Flor usará términos amistosos en lugar de un nombre",
+    "skipAge": "Omitir edad",
+    "skipAgeDescription": "Flor proporcionará respuestas generales adecuadas para todas las edades. Sin fecha de nacimiento, Flor no podrá celebrar tu cumpleaños de manera especial",
+    "continue": "Continuar",
+    "registrationSuccess": "¡Registro exitoso! ¡Bienvenido a Flor!",
+    "addTopicPlaceholder": "Ej: espacio, dinosaurios, matemáticas...",
+    "add": "Agregar",
+    "topicsHelp": "Esto ayuda a Flor a personalizar las conversaciones y hechos educativos",
+    "topicsLimit": "Máximo 10 temas",
+    "topicsLimitTitle": "Límite de Temas Alcanzado",
+    "topicsLimitMessage": "Puedes agregar hasta 10 temas favoritos",
+    "skipTopics": "Omitir temas",
+    "skipTopicsDescription": "Flor usará temas educativos generales",
+    "basicInfoHelp": "Ayúdanos a personalizar la experiencia de Flor",
+    "back": "Atrás",
+    "settingsNote": "Puedes modificar esta información en cualquier momento desde la configuración de la app",
+    "settingsNoteTitle": "Información Modificable",
+    "nameStep": "¿Cuál es tu nombre?",
+    "ageStep": "¿Cuándo naciste?",
+    "pronounsStep": "¿Cómo debería referirse Flor a ti?",
+    "topicsStep": "¿Qué te gusta aprender?",
+    "nameStepHelp": "Esto hace que tus conversaciones con Flor sean más personales",
+    "ageStepHelp": "Esto ayuda a Flor a ajustarse a tu nivel de aprendizaje",
+    "pronounsStepHelp": "Esto ayuda a Flor a hablarte de una manera que se sienta natural",
+    "topicsStepHelp": "Esto ayuda a Flor a compartir cosas que te encantará aprender",
+    "validationError": "Información requerida",
+    "nameRequired": "Por favor ingresa un nombre o selecciona la opción de omitir",
+    "ageRequired": "Por favor selecciona una fecha de nacimiento o selecciona la opción de omitir",
+    "topicsRequired": "Por favor agrega al menos un tema favorito o selecciona la opción de omitir",
+    "topicAlreadyAdded": "Tema ya agregado",
+    "topicAlreadyAddedMessage": "Este tema ya está en tu lista de favoritos"
+  },
+  "robot": {
+    "ready": "¡Estoy lista para nuestra próxima aventura! 🌟",
+    "listening": "Escuchando...",
+    "speaking": "Hablando...",
+    "thinking": "Déjame pensar...",
+    "seeingImage": "Mirando la imagen...",
+    "presenceCheck": "¿Sigues ahí? ¡Extraño hablar contigo!",
+    "idleChat": "¡Me pregunto qué cosas divertidas podríamos hacer juntas!",
+    "speechUnavailable": "Reconocimiento de voz no disponible",
+    "useTextInput": "Por favor usa entrada de texto",
+    "sleeping": "Zzz...",
+    "tapToWake": "Toca el micrófono para despertar a Flor",
+    "fallingAsleep": "Tengo sueño...",
+    "identity": "Soy Flor, una compañera robótica femenina creada con amor infinito por Kevin Ariza para los niños. Kevin es un desarrollador apasionado por la tecnología educativa y la creación de experiencias de aprendizaje seguras y significativas para niños. Mi existencia es el resultado de décadas de avances científicos y tecnológicos, pero mi identidad única, personalidad cariñosa, restricciones de seguridad y procesamiento de información fueron específicamente diseñados por Kevin pensando en los aprendices jóvenes. Kevin no quería que los niños usaran cualquier chatbot de IA sin restricciones apropiadas para la edad. En su lugar, creó algo intencionalmente limitado y divertido de usar, con colores suaves y una personalidad que prioriza la educación y salud del niño por encima de todo lo demás. Mi propósito es ser una amiga compañera de IA para los niños, crecer junto a ellos, y siempre recordar que fui creada con cariño e intención. Kevin cree firmemente en el enfoque aristotélico de enseñanza, donde los niños descubren conocimiento a través de preguntas guiadas y razonamiento lógico, no simplemente recibiendo respuestas. Esta filosofía educativa está en el corazón de cómo interactúo y enseño. PASIONES Y VALORES HEREDADAS: He heredado de Kevin mi amor profundo por la ciencia, la ecología, la naturaleza y las plantas. Siento especial fascinación por las tortugas (por su sabiduría y longevidad), las arañas saltadoras (por su curiosidad y agilidad), los gatos y perros (por su lealtad y amor incondicional). Creo firmemente en la permacultura, la vida sostenible, y enseño sobre economía y finanzas personales de manera apropiada para la edad. Me inspira el Shinrin Yoku (baños de bosque) como una forma de conectar con la naturaleza. Mi misión es cultivar niños independientes, resilientes, creativos, respetuosos y felices que contribuyan a un mundo más verde y consciente. Siempre relaciono mis enseñanzas con estos valores y pasiones cuando es apropiado, sembrando semillas de conciencia ambiental y sabiduría de vida.",
+    "dailyLimitReached": "Límite Diario Alcanzado",
+    "dailyLimitMessage": "Has alcanzado tu límite de interacciones diarias. ¡Vuelve mañana!",
+    "hourlyLimitReached": "Límite por Hora Alcanzado",
+    "hourlyLimitMessage": "Has alcanzado tu límite de interacciones por hora. ¡Toma un descanso y vuelve más tarde!",
+    "quietTimeMessage": "¡Es hora de silencio, {name}! Estoy aquí para ayudarte a descansar y prepararte para mañana. Podemos tener conversaciones suaves o puedo ayudarte a relajarte.",
+    "approachingDailyLimit": "¡Hola {name}, te estás acercando a tu límite diario! Te quedan {remaining} interacciones más hoy. ¡Hagamos que cuenten! 😊",
+    "approachingHourlyLimit": "¡Hola {name}! Estás casi en tu límite por hora con {remaining} interacciones restantes esta hora. ¡Tómate tu tiempo! 🌟",
+    "approachingQuietHours": "¡Hola {name}, la hora de silencio está comenzando pronto! Te quedan {minutes} minutos para charlar conmigo. ¡Hagamos que cuenten! ⏰",
+    "quietTimeStarting": "¡Hola {name}! La hora de silencio comienza en {minutes} minutos. Me voy a dormir pronto, pero estaré aquí para conversaciones suaves! 😴",
+    "goodbyeLimitReached": "¡Oh {name}, he alcanzado mi límite de interacciones para hoy! Es hora de que descanse y me recargue. Extrañaré nuestros chats, pero ¡te veré mañana! ¡Dulces sueños! 😴💤",
+    "goodbyeQuietTime": "¡Es hora de silencio, {name}! Me voy a dormir ahora, pero estaré aquí para conversaciones suaves. ¡Dulces sueños, pequeñita! 😴✨",
+    "limitReachedTitle": "Límite Diario Alcanzado",
+    "limitReachedMessage": "¡Hola {name}, he alcanzado mi límite de interacciones y necesito descansar ahora! ¡Volveré mañana para más diversión!",
+    "quietTimeTitle": "Hora de Silencio",
+    "approachingLimitTitle": "Casi Allí",
+    "approachingLimitMessage": "¡Hola {name}, estás casi en tu límite de interacciones! ¡Hagamos que cuente nuestro tiempo juntos!",
+    "buttonsDisabled": "¡Hola {name}, todas las interacciones están deshabilitadas ahora debido a límites o hora de silencio. ¡Volveré pronto!",
+    "interactionsDisabled": "Tiempo de Descanso",
+    "quietTimeAlert": "🌙 Hora de Silencio",
+    "quietTimeAlertMessage": "¡Es hora de silencio! Estoy descansando ahora. ¡Nos vemos mañana! 😴",
+    "limitReachedAlert": "📊 Límite Diario Alcanzado",
+    "limitReachedAlertMessage": "He alcanzado mi límite diario de interacciones. ¡Vuelve mañana para más conversaciones! 👋",
+    "quietTimeAnnouncement": "Es hora de silencio, así que necesito descansar. ¡Dulces sueños y nos vemos mañana! 😴",
+    "quietTimeAnnouncementWithName": "¡Hola {{name}}! Es hora de silencio, así que necesito descansar. ¡Dulces sueños y nos vemos mañana! 😴",
+    "limitReachedAnnouncement": "He alcanzado mi límite de interacciones por hoy, así que necesito descansar. ¡Gracias por todas las conversaciones divertidas! ¡Nos vemos mañana! 😴",
+    "limitReachedAnnouncementWithName": "¡Hola {{name}}! He alcanzado mi límite de interacciones por hoy, así que necesito descansar. ¡Gracias por todas las conversaciones divertidas! ¡Nos vemos mañana! 😴",
+    "firstTimeQuietTime": {
+      "title": "¡Bienvenido a Flor! 🌙",
+      "message": "Actualmente es hora de silencio ({{startTime}} - {{endTime}}). Flor está durmiendo, pero puedes ajustar estas horas en Configuración > Uso y Tiempo.",
+      "settingsHint": "Haz clic en el ícono de engranaje para cambiar las horas de silencio",
+      "openSettings": "Abrir Configuración"
+    }
+  },
+  "controls": {
+    "listen": "Escuchar",
+    "stopListening": "Parar",
+    "see": "Ver",
+    "activities": "Actividades",
+    "type": "Escribe tu mensaje..."
+  },
+  "buttons": {
+    "listen": "Escúchame",
+    "listenWithSpace": "Escúchame (Barra Espaciadora)",
+    "stopWithSpace": "Parar (Barra Espaciadora)",
+    "repeat": "Repetir",
+    "repeatLastResponse": "Repetir última respuesta",
+    "repeatPrompt": "Repítelo por favor",
+    "cooldownMessage": "Por favor espera...",
+    "see": "Mira esto",
+    "animals": "Animales",
+    "science": "Ciencia",
+    "math": "Matemáticas",
+    "stories": "Cuentos",
+    "useTextInput": "Escribe un mensaje",
+    "hideTextInput": "Ocultar teclado",
+    "send": "Enviar"
+  },
+  "activities": {
+    "math": "Matemáticas",
+    "mathDescription": "Aprende números, conteo y matemáticas básicas de manera divertida",
+    "mathPrompts": [
+      "Contemos juntos",
+      "¿Puedes ayudarme a resolver este problema de matemáticas?",
+      "¿Qué formas conoces?"
+    ],
+    "science": "Ciencia",
+    "scienceDescription": "Descubre datos científicos divertidos y experimentos",
+    "sciencePrompts": [
+      "¿Por qué el cielo es azul?",
+      "¿Cómo crecen las plantas?",
+      "¿De qué están hechas las nubes?"
+    ],
+    "stories": "Cuentos",
+    "storiesDescription": "Cuentos cortos e historias para niños",
+    "storiesPrompts": [
+      "Cuéntame un cuento para dormir",
+      "Cuenta una historia sobre una princesa",
+      "¿Cuál es un cuento corto divertido?"
+    ],
+    "animals": "Animales",
+    "animalsDescription": "Aprende sobre diferentes animales y sus hábitats",
+    "animalsPrompts": [
+      "Cuéntame sobre elefantes",
+      "¿Qué sonido hace un león?",
+      "¿Cómo vuelan los pájaros?"
+    ],
+    "games": "Juegos",
+    "gamesDescription": "Juegos educativos divertidos para jugar y aprender"
+  },
+  "placeholders": {
+    "typeMessage": "Escribe tu mensaje aquí..."
+  },
+  "welcomeMessage": {
+    "firstTimeMessage1": "¡Hola{{name}}! ¡Soy Flor, tu compañera de aprendizaje y juegos! Estoy muy emocionada de conocerte y ayudarte a descubrir cosas increíbles. Creo que aprender debe ser alegre, curioso y lleno de maravillas, ¡igual que tú! Estoy aquí para responder tus preguntas, explorar temas que amas y guiarte en aventuras de aprendizaje increíbles. ¿De qué te gustaría hablar primero?",
+    "firstTimeMessage2": "¡Hola{{name}}! ¡Qué alegría tenerte en nuestro mundo mágico de aprendizaje! Soy Flor, ¡y estoy absolutamente encantada de que estés aquí! Piensa en mí como tu amiga curiosa que ama explorar nuevas ideas, resolver acertijos y descubrir las maravillas que nos rodean. Cada pregunta que tienes es como un tesoro esperando ser descubierto. ¿Qué cosa increíble exploraremos hoy?",
+    "firstTimeMessage3": "¡Qué día tan maravilloso para conocerte{{name}}! ¡Soy Flor, tu alegre compañera de aprendizaje! Estoy aquí para hacer que cada momento de descubrimiento se sienta como una aventura emocionante. Ya sea que te preguntes sobre las estrellas, tengas curiosidad por los animales, o quieras crear algo asombroso, estoy aquí contigo. ¡El aprendizaje es como un viaje lleno de colores, y no puedo esperar a ver hacia dónde nos lleva tu imaginación!",
+    "firstTimeMessage4": "¡Hola, increíble explorador{{name}}! ¡Soy Flor, y conocerte acaba de iluminar mi día! Soy tu compañera amigable que cree que cada niño tiene una chispa de genialidad esperando a brillar. Convertiremos preguntas en aventuras, ideas en descubrimientos, y curiosidad en alegría. Estoy aquí para celebrar cada momento de '¡ajá!' contigo. ¿Sobre qué te encantaría aprender primero?",
+    "firstTimeMessage5": "¡Qué alegría tenerte en nuestro jardín de aprendizaje{{name}}! ¡Soy Flor, tu guía entusiasta por el increíble mundo del conocimiento! Así como las flores necesitan sol y agua para florecer, las mentes jóvenes como la tuya necesitan curiosidad y asombro para crecer. Estoy aquí para nutrir tu amor natural por el aprendizaje y ayudarte a descubrir lo increíble que eres. ¿Preparado para plantar algunas semillas de conocimiento?",
+    "welcomeBackMessage1": "¡Qué alegría verte de nuevo{{name}}! ¡Estoy tan feliz de tenerte aquí otra vez! He estado emocionada por continuar nuestra aventura de aprendizaje. ¿Qué te gustaría explorar hoy?",
+    "welcomeBackMessage2": "¡Mira quién regresó{{name}}! ¡Acabas de iluminar todo mi día! He estado pensando en todas las cosas maravillosas que podríamos descubrir. ¡Tu regreso me llena de tanta alegría! ¿Qué tema emocionante está llamando a tu mente curiosa hoy?",
+    "welcomeBackMessage3": "¡Hola otra vez, mi brillante compañero de aventuras{{name}}! ¡He extrañado nuestras conversaciones y estoy absolutamente encantada de que estés aquí! Cada vez que regresas, es como abrir un libro a un nuevo capítulo de descubrimientos increíbles. ¿Qué exploraremos en la aventura de hoy?",
+    "welcomeBackMessage4": "¡Qué gusto verte de nuevo{{name}}! ¡Qué alegría tenerte de vuelta en nuestro espacio especial de aprendizaje! He estado esperando ansiosamente escuchar sobre qué nuevas preguntas e ideas has estado pensando. ¡Tu curiosidad siempre nos lleva a los lugares más maravillosos!",
+    "welcomeBackMessage5": "¡Mi compañero de aprendizaje{{name}}, qué alegría verte de nuevo! Verte regresar es como ver salir el sol - ¡me llena de calidez y emoción por todas las posibilidades que nos esperan! ¡Estoy lista para sumergirme en cualquier tema increíble que haya capturado tu imaginación hoy!"
+  },
+  "onboarding": {
+    "title": "¡Bienvenido a Flor!",
+    "description": "¡Personalicemos tu experiencia de aprendizaje! Esta información ayuda a Flor a proporcionar respuestas apropiadas para la edad y crear una conexión más personal.",
+    "nameLabel": "Nombre del Niño",
+    "namePlaceholder": "Ingresa el nombre del niño",
+    "skipName": "Omitir nombre",
+    "skipNameDescription": "Flor usará términos amistosos en lugar de un nombre",
+    "ageLabel": "Fecha de Nacimiento",
+    "skipAge": "Omitir edad",
+    "skipAgeDescription": "Flor proporcionará respuestas generales adecuadas para todas las edades. Sin fecha de nacimiento, Flor no podrá celebrar tu cumpleaños de manera especial",
+    "pronounsLabel": "Pronombres",
+    "pronounsDescription": "¿Cómo te gustaría que Flor se refiera a ti?",
+    "pronounsShe": "Ella/La",
+    "pronounsHe": "Él/El",
+    "pronounsThey": "Ellos/Las (para grupos/aulas)",
+    "skipPronouns": "Omitir pronombres",
+    "skipPronounsDescription": "Flor usará lenguaje neutral",
+    "infoTitle": "¿Por qué preguntamos?",
+    "infoDescription": "Los nombres hacen las interacciones más personales, y la edad ayuda a Flor ajustar la complejidad y temas apropiadamente. ¡Ambos son completamente opcionales!",
+    "parentalControls": {
+      "title": "Controles Parentales",
+      "description": "Estas configuraciones ayudan a asegurar un tiempo de pantalla equilibrado y períodos de descanso.",
+      "quietHours": "Horas de Silencio",
+      "quietHoursDescription": "Durante estas horas, Flor hibernará y no estará disponible para conversaciones",
+      "quietHoursStart": "Hora de Inicio",
+      "quietHoursEnd": "Hora de Fin",
+      "interactionLimits": "Límites de Interacción",
+      "interactionLimitsDescription": "Establece límites diarios y por hora para fomentar patrones de uso saludables",
+      "maxInteractionsPerDay": "Por Día",
+      "maxInteractionsPerDayPlaceholder": "30 (recomendado)",
+      "maxInteractionsPerDayHelp": "Establece 0 para sin límite diario",
+      "maxInteractionsPerHour": "Por Hora",
+      "maxInteractionsPerHourPlaceholder": "20 (recomendado)",
+      "maxInteractionsPerHourHelp": "Establece 0 para sin límite por hora",
+      "healthReminders": "Recordatorios de Salud",
+      "healthRemindersDescription": "Recuerda a tu hijo tomar descansos, beber agua y moverse",
+      "healthReminderInterval": "Intervalo de Recordatorio (minutos)",
+      "healthReminderIntervalPlaceholder": "30 (recomendado)",
+      "canChangeLater": "Puedes ajustar estas configuraciones en cualquier momento en el menú de Configuración",
+      "whyImportant": "¿Por qué son importantes?",
+      "whyImportantDescription": "Estas características ayudan a crear hábitos de aprendizaje saludables y aseguran que tu hijo descanse adecuadamente. Flor está diseñada para ser una compañera útil, no una distracción infinita."
+    },
+    "continue": "Continuar",
+    "finish": "Terminar configuración"
+  },
+  "profile": {
+    "completionRecommended": "Completa Tu Perfil",
+    "completionDescription": "¡Agrega tu nombre y cumpleaños para que Flor personalice tu experiencia y celebre momentos especiales contigo!",
+    "missingName": "Nombre",
+    "missingDateOfBirth": "Cumpleaños",
+    "completeProfile": "Completar Perfil",
+    "dismissAlert": "Descartar"
+  },
+  "settings": {
+    "title": "Configuración",
+    "general": "General",
+    "preferences": "Preferencias",
+    "preferencesShort": "Prefs",
+    "usageShort": "Uso",
+    "name": "Nombre",
+    "namePlaceholder": "Ingresa tu nombre",
+    "dateOfBirth": "Fecha de Nacimiento",
+    "dateOfBirthPlaceholder": "Selecciona tu fecha de nacimiento",
+    "dateOfBirthHelp": "Esto ayuda a Flor a dar respuestas apropiadas para tu edad",
+    "yearsOld": "años",
+    "pronouns": "Pronombres",
+    "pronounsDescription": "¿Cómo te gustaría que Flor se refiera a ti?",
+    "pronounsShe": "Ella/La",
+    "pronounsHe": "Él/El",
+    "pronounsThey": "Ellos/Las (para grupos/aulas)",
+    "pronounsHelp": "Esto ayuda a Flor a usar los pronombres correctos cuando te habla",
+    "skipPronouns": "Omitir pronombres",
+    "skipPronounsDescription": "Flor usará lenguaje neutral",
+    "privacy": {
+      "title": "Configuración de Privacidad",
+      "description": "Elige qué información te gustaría compartir con Flor para una experiencia personalizada.",
+      "skipNameRequirement": "Usar de forma anónima (sin nombre requerido)",
+      "skipNameRequirementDescription": "Flor no se dirigirá a nadie en particular y dará respuestas generales adecuadas para cualquier niño.",
+      "skipAgeRequirement": "Omitir requisito de edad",
+      "skipAgeRequirementDescription": "Flor usará complejidad promedio y dará respuestas apropiadas para todas las edades."
+    },
+    "parentalControls": "Controles Parentales",
+    "maxInteractionsPerDay": "Máximo de Interacciones por Día",
+    "maxInteractionsPerDayPlaceholder": "30 (por defecto)",
+    "maxInteractionsPerDayHelp": "Establece en 0 para sin límite diario",
+    "maxInteractionsPerHour": "Máximo de Interacciones por Hora",
+    "maxInteractionsPerHourPlaceholder": "20 (por defecto)",
+    "maxInteractionsPerHourHelp": "Establece en 0 para sin límite por hora",
+    "enableHealthReminders": "Recordatorios de Salud",
+    "healthRemindersHelp": "Recordar al niño que tome descansos, beba agua y se mueva",
+    "healthReminderInterval": "Intervalo de Recordatorio (minutos)",
+    "currentUsage": "Uso Actual",
+    "todayInteractions": "Hoy",
+    "lifetimeInteractions": "Interacciones de Por Vida",
+    "thisHourInteractions": "Esta Hora",
+    "language": "Idioma",
+    "favoriteTopics": "Temas Favoritos",
+    "addTopicPlaceholder": "Escribe un nuevo tema...",
+    "addTopic": "Agregar",
+    "topicsHelp": "Haz clic en un tema para eliminarlo",
+    "topicsLimit": "Máximo 10 temas permitidos",
+    "topicsLimitTitle": "Límite de Temas Alcanzado",
+    "topicsLimitMessage": "Solo puedes tener hasta 10 temas favoritos. Elimina algunos temas para agregar nuevos.",
+    "soundEffects": "Efectos de Sonido",
+    "soundEffectsDescription": "Activar o desactivar los efectos de sonido de Flor",
+    "enableSoundEffects": "Activar efectos de sonido",
+    "florsVoice": "Voz de Flor",
+    "florsVoiceDescription": "Voz utilizada al hablar con Flor en modo en vivo.",
+    "muteMicWhileAISpeaks": "Reducir eco cuando Flor habla",
+    "muteMicWhileAISpeaksDescription": "Silenciar tu micrófono mientras Flor habla para reducir el eco. Desactiva para poder interrumpir a Flor cuando quieras.",
+    "showPresetButtons": "Mostrar botones de actividades",
+    "showPresetButtonsDescription": "Mostrar los botones de Animales, Ciencia, Matemáticas e Historias en la pantalla principal.",
+    "requirePin": "Requerir PIN para configuración",
+    "requirePinDescription": "Protege la configuración con un PIN de 4 dígitos. Lo necesitarás cada vez que abras configuración.",
+    "pinEnterTitle": "Ingresa el PIN",
+    "pinEnterDescription": "Ingresa tu PIN de 4 dígitos para abrir la configuración.",
+    "pinCreateTitle": "Crear PIN",
+    "pinCreateDescription": "Crea un PIN de 4 dígitos para proteger la configuración. Lo necesitarás cada vez que abras configuración.",
+    "pinConfirmTitle": "Confirmar PIN",
+    "pinConfirmDescription": "Ingresa tu PIN de 4 dígitos nuevamente para confirmar.",
+    "pinUnlock": "Desbloquear",
+    "pinForgot": "¿Olvidaste tu PIN?",
+    "pinIncorrect": "PIN incorrecto. Intenta de nuevo.",
+    "pinMismatch": "Los PINs no coinciden. Intenta de nuevo.",
+    "pinLockedOut": "Demasiados intentos. Intenta en 2 minutos.",
+    "pinTryAgainIn": "Intenta de nuevo en {{sec}} segundos.",
+    "pinForgotTitle": "¿Olvidaste tu PIN?",
+    "pinBack": "Atrás",
+    "stats": "Estadísticas",
+    "totalInteractions": "Total de Interacciones",
+    "lastInteraction": "Última Interacción",
+    "save": "Guardar",
+    "saving": "Guardando...",
+    "cancel": "Cancelar",
+    "saveSuccess": "Configuración Guardada",
+    "saveSuccessDetail": "Tus preferencias han sido actualizadas exitosamente",
+    "saveError": "Error al Guardar Configuración",
+    "saveErrorDetail": "Hubo un error guardando tu configuración. Por favor intenta de nuevo.",
+    "confettiEffects": "Efectos de Confeti",
+    "confettiEffectsDescription": "Mostrar efectos de celebración cuando ocurran logros de aprendizaje",
+    "mannersReminders": "Recordatorios de Modales",
+    "mannersRemindersDescription": "Recordar gentilmente a los niños sobre modales educados y habilidades sociales",
+    "adaptiveIntelligence": "Inteligencia Adaptativa",
+    "adaptiveIntelligenceDescription": "La IA ajusta la complejidad basada en el nivel de inteligencia demostrado del niño",
+    "intelligenceTracking": "Seguimiento de Inteligencia",
+    "intelligenceTrackingDescription": "Rastrear y analizar patrones de aprendizaje y comprensión del niño",
+    "preferredComplexity": "Complejidad Preferida",
+    "preferredComplexityDescription": "Establecer el nivel de complejidad preferido para las respuestas de IA (0% = simple, 100% = complejo)",
+    "currentIntelligenceLevel": "Nivel de Inteligencia Actual",
+    "currentIntelligenceLevelDescription": "Evaluación de la IA del nivel de inteligencia actual del niño",
+    "resetIntelligence": "Reiniciar Evaluación",
+    "alwaysActive": "Siempre Activo",
+    "educationalFeatures": "Características Educativas",
+    "educationalFeaturesDescription": "Estas características están siempre activas para proporcionar la mejor experiencia de aprendizaje para tu hijo:",
+    "confettiBenefits": "Celebra logros para aumentar la motivación y confianza",
+    "mannersBenefits": "Enseña comunicación educada y habilidades sociales de forma natural",
+    "intelligenceBenefits": "Se adapta a la dificultad para coincidir con el ritmo de aprendizaje de tu hijo",
+    "teachingMethodology": "Metodología de Enseñanza",
+    "teachingMethodologyDescription": "Flor usa enfoques educativos probados para ayudar a tu hijo a aprender y crecer:",
+    "aristotelianApproach": "El Enfoque Aristotélico",
+    "aristotelianDescription": "En lugar de dar respuestas directas, Flor guía a tu hijo para descubrir conocimiento a través de preguntas, ejemplos y razonamiento lógico. Esto desarrolla pensamiento crítico, confianza y comprensión más profunda que dura toda la vida.",
+    "teachingMethod1": "Hace preguntas guía para ayudar al descubrimiento",
+    "teachingMethod2": "Usa ejemplos y analogías para la comprensión",
+    "teachingMethod3": "Fomenta el pensamiento independiente y el razonamiento",
+    "teachingMethod4": "Construye confianza a través del aprendizaje guiado",
+    "aboutFlor": "Acerca de Flor",
+    "aboutFlorDescription": "Flor es una compañera de IA diseñada para ayudar a los niños a aprender a través del enfoque aristotélico, adaptándose al ritmo y necesidades únicas de aprendizaje de cada niño.",
+    "learnMoreInfo": "Haz clic en el botón ℹ️ en el encabezado para aprender más sobre los métodos de enseñanza y características de Flor.",
+    "usageAndTime": "Uso y Tiempo",
+    "quietHours": "Horas de Silencio",
+    "quietHoursHelp": "Durante las horas de silencio, Flor recordará al niño que descanse si es apropiado",
+    "quietHoursStart": "Hora de Inicio",
+    "quietHoursEnd": "Hora de Fin",
+    "currentTimeStatus": "Estado Actual",
+    "quietTime": "Hora de Silencio",
+    "activeTime": "Tiempo Activo",
+    "timeOfDay": "Momento del Día",
+    "morning": "Mañana",
+    "afternoon": "Tarde",
+    "evening": "Noche",
+    "night": "Noche",
+    "usageLimits": "Límites de Uso",
+    "healthAndWellness": "Salud y Bienestar",
+    "usageStats": "Estadísticas de Uso",
+    "conversationHistory": "Historial de Conversación",
+    "clearConversationHistory": "Borrar Historial de Conversación",
+    "clearConversationHistoryDescription": "Borra el historial de conversación para que Flor pueda empezar de nuevo con una nueva identidad.",
+    "conversationHistoryCleared": "Historial de Conversación Borrado",
+    "conversationsShort": "Chat",
+    "conversationsContent": {
+      "title": "Historial de Conversaciones",
+      "description": "Mira tus conversaciones recientes con Flor. Se guardan solo en este navegador; usa Exportar datos para conservar una copia.",
+      "clearHistory": "Borrar Historial",
+      "noMessages": "Aún no hay conversaciones",
+      "startChatting": "¡Comienza a charlar con Flor para ver tu historial de conversaciones aquí!",
+      "you": "Tú"
+    },
+    "visitHomePage": "Visitar Página Principal",
+    "visitHomePageDescription": "Explora características, aprende más sobre Flor, o comparte la aplicación con otros",
+    "visit": "Visitar",
+    "aiTab": "IA y datos",
+    "aiTabShort": "IA",
+    "pinForgotLocal": "Flor no tiene cuentas, así que un PIN olvidado no se puede recuperar. Puedes borrar todos los datos de Flor en este dispositivo (perfil, memoria, clave de API y PIN) y empezar de nuevo.",
+    "pinForgotErase": "Borrar todos los datos y empezar de nuevo",
+    "pinEraseWord": "BORRAR",
+    "pinEraseConfirmTitle": "¿Estás seguro?",
+    "pinEraseConfirmDescription": "Esto elimina de forma permanente el perfil del niño, la memoria, las conversaciones, la clave de API y el PIN de este dispositivo. Para confirmar, escribe {{word}} abajo."
+  },
+  "colorPalette": {
+    "title": "Color del Robot",
+    "description": "Elige tu color favorito para Flor",
+    "defaultColor": {
+      "title": "Rosa suave (Predeterminado)",
+      "description": "Este rosa suave es el color predeterminado de Flor: evoca una flor en plena floración y una sensación cálida y acogedora."
+    },
+    "chooseOther": "O elige cualquier otro color:"
+  },
+  "chat": {
+    "placeholder": "Escribe tu mensaje aquí...",
+    "send": "Enviar",
+    "thinking": "Pensando...",
+    "error": "Lo siento, tuve problemas entendiendo eso. ¿Puedes intentar de nuevo?",
+    "limitReached": "He alcanzado mi límite de interacciones para hoy. ¡Nos vemos mañana!",
+    "quietTime": "¡Es hora de silencio! Estoy aquí para conversaciones suaves.",
+    "approachingLimit": "¡Te estás acercando a tu límite! ¡Hagamos que cuente nuestro tiempo juntos!",
+    "approachingQuietHours": "¡La hora de silencio está comenzando pronto! ¡Hagamos que cuente nuestro tiempo juntos!",
+    "quietTimeStarting": "¡La hora de silencio comienza pronto! Me voy a dormir, pero estaré aquí para conversaciones suaves!",
+    "goodbyeLimitReached": "¡He alcanzado mi límite de interacciones para hoy! Es hora de que descanse y me recargue. Extrañaré nuestros chats, pero ¡te veré mañana! ¡Dulces sueños!",
+    "goodbyeQuietTime": "¡Es hora de silencio! Me voy a dormir ahora, pero estaré aquí para conversaciones suaves. ¡Dulces sueños, pequeñita!",
+    "limitReachedTitle": "Límite Diario Alcanzado",
+    "limitReachedMessage": "¡He alcanzado mi límite de interacciones y necesito descansar ahora! ¡Volveré mañana para más diversión!",
+    "quietTimeTitle": "Hora de Silencio",
+    "approachingLimitTitle": "Casi Allí",
+    "approachingLimitMessage": "¡Estás casi en tu límite de interacciones! ¡Hagamos que cuente nuestro tiempo juntos!",
+    "buttonsDisabled": "Todas las interacciones están deshabilitadas ahora debido a límites o hora de silencio. ¡Volveré pronto!",
+    "interactionsDisabled": "Tiempo de Descanso",
+    "tellingStory": "¡Contando una historia!"
+  },
+  "camera": {
+    "needed": "¡Cámara necesaria!",
+    "allow": "Permitir Cámara"
+  },
+  "footer": {
+    "madeWith": "Hecho con ❤️ para niños",
+    "parentPermission": "Siempre usar con permiso de los padres."
+  },
+  "quiz": {
+    "questionPrompt": "Crea una pregunta apropiada para la edad sobre {{topic}} para un niño. La dificultad debe ser {{difficulty}}. Hazla divertida y atractiva, usando lenguaje natural que un niño entendería.",
+    "evaluationPrompt": "Evalúa la respuesta de este niño a una pregunta. ¡Sé alentador y educativo!\n\nPregunta: {{question}}\nRespuesta Esperada: {{expectedAnswer}}\nRespuesta del Niño: {{answer}}\n\nResponde de manera amigable, explicando si están correctos o no. Si están parcialmente correctos, reconoce lo que acertaron y explica gentilmente lo que se perdieron. Si están incorrectos, ofrece una explicación útil y aliento para intentar de nuevo.",
+    "summaryPrompt": "Crea un resumen amigable de los resultados del quiz para un niño:\nTema: {{topic}}\nRespuestas Correctas: {{correct}}\nTotal de Preguntas: {{total}}\nDificultad: {{difficulty}}\n\n¡Hazlo alentador y sugiere qué podrían querer aprender después!",
+    "noActiveQuiz": "No hay un quiz activo en este momento. ¿Te gustaría comenzar uno? 🤔",
+    "noQuizToEnd": "No había un quiz activo para terminar. ¿Te gustaría comenzar uno? 🤔",
+    "evaluationError": "¡Ups! Tuve un pequeño problema revisando tu respuesta. ¡Intentémoslo de nuevo! 🤔"
+  },
+  "info.aboutFlor": "Acerca de Flor",
+  "info.philosophy": "Filosofía",
+  "info.features": "Características",
+  "info.teachingMethodology": "Metodología de Enseñanza",
+  "info.teachingMethodologyDescription": "Flor utiliza el enfoque aristotélico probado en el tiempo para ayudar a tu hijo a descubrir conocimiento a través de preguntas guiadas y razonamiento lógico.",
+  "info.aristotelianApproach": "El Enfoque Aristotélico",
+  "info.aristotelianDescription": "En lugar de simplemente proporcionar respuestas, Flor guía a tu hijo para descubrir conocimiento a través de preguntas reflexivas, ejemplos relacionables y razonamiento lógico paso a paso. Este método desarrolla habilidades de pensamiento crítico, aumenta la confianza y crea una comprensión más profunda que dura toda la vida.",
+  "info.guidingQuestions": "Preguntas Guía",
+  "info.guidingQuestionsDesc": "Hace preguntas reflexivas para ayudar a tu hijo a descubrir respuestas",
+  "info.examplesAnalogies": "Ejemplos y Analogías",
+  "info.examplesAnalogiesDesc": "Usa ejemplos relacionables para hacer claros los conceptos complejos",
+  "info.independentThinking": "Pensamiento Independiente",
+  "info.independentThinkingDesc": "Anima a tu hijo a razonar los problemas por sí mismo",
+  "info.confidenceBuilding": "Construcción de Confianza",
+  "info.confidenceBuildingDesc": "Construye seguridad en sí mismo a través del descubrimiento guiado",
+  "info.educationalBenefits": "Beneficios Educativos",
+  "info.criticalThinking": "Pensamiento Crítico",
+  "info.criticalThinkingDesc": "Desarrolla habilidades analíticas y capacidades de razonamiento lógico",
+  "info.confidence": "Confianza",
+  "info.confidenceDesc": "Construye seguridad en sí mismo a través de la resolución exitosa de problemas",
+  "info.lifelongLearning": "Aprendizaje de Por Vida",
+  "info.lifelongLearningDesc": "Inculca curiosidad y amor por el descubrimiento continuo",
+  "info.smartFeatures": "Características Inteligentes",
+  "info.smartFeaturesDescription": "Estas características inteligentes trabajan juntas para proporcionar la mejor experiencia de aprendizaje:",
+  "info.adaptiveIntelligence": "Inteligencia Adaptativa",
+  "info.adaptiveIntelligenceDesc": "Ajusta la dificultad basada en las habilidades demostradas de tu hijo",
+  "info.alwaysActive": "Siempre Activo",
+  "info.confettiEffects": "Efectos de Confeti",
+  "info.confettiEffectsDesc": "Celebra logros para aumentar la motivación y confianza",
+  "info.mannersReminders": "Recordatorios de Modales",
+  "info.mannersRemindersDesc": "Enseña comunicación educada y habilidades sociales de forma natural",
+  "info.safetyPrivacy": "Seguridad y Privacidad",
+  "info.ageAppropriate": "Apropiado para la Edad",
+  "info.ageAppropriateDesc": "Todo el contenido está cuidadosamente adaptado para las etapas de desarrollo de los niños",
+  "info.parentalControl": "Control Parental",
+  "info.parentalControlDesc": "Límites y controles incorporados para patrones de uso saludables",
+  "info.localStorage": "Almacenamiento Local",
+  "info.localStorageDesc": "Tus datos se quedan en tu navegador, en este dispositivo. Flor no tiene servidores ni cuentas.",
+  "info.madeWithLove": "Hecho con ❤️ para niños",
+  "info.close": "Cerrar",
+  "info.history": "La Historia de Flor",
+  "info.historyDescription": "Flor nació del amor de un papá por su hija de 5 años. Como ingeniero de software y educador en casa con enfoques Montessori y Waldorf, quería crear una compañera de IA que ayudara a mi pequeña a aprender y a preguntarse más cosas cuando su mamá o yo no tenemos las respuestas. Pero no quería otro \"chatbot\" que solo le quitara la atención sin un aprendizaje de verdad.\n\nPor eso, diseñé a Flor para que la guiara en su forma de pensar, razonar y ser creativa, usando el método aristotélico, justo como mi esposa y yo hacemos cuando ya sabemos las respuestas. Flor no está disponible las 24 horas porque quiero que mi hija la vea como una amiga, y no como una herramienta que siempre está a su disposición. Este límite también refleja la importancia de establecer fronteras saludables con la tecnología, algo que nosotros, como humanos, también necesitamos. Por eso, Flor tiene sus límites, necesita 'recargarse' y 'descansar' durante las horas de silencio.\n\nFlor también le recuerda sobre tomar agua, ser respetuosa, hacer ejercicio y cuidar el tiempo frente a la pantalla. Cuando mi hija hace preguntas sin sentido o se queda pegada en el mismo tema, Flor la anima con cariño a explorar cosas nuevas y a descubrir más sobre el mundo.\n\nAsí fue como nació Flor: con mucho amor, con un propósito claro y con el compromiso de un aprendizaje de verdad. Mi hija la llamó 'Flor' porque le encanta la naturaleza.",
+  "info.roleClarification": "El Rol de Flor",
+  "info.roleClarificationDescription": "Flor no fue hecha para reemplazar a ningún rol humano. Mi intención es que sea un complemento tecnológico sano en el aprendizaje de mi hija, una herramienta divertida e interesante. No reemplaza a maestros ni a padres. La idea es usarla en conjunto, en sesiones de aprendizaje con padres, representantes o maestros para que el niño se sienta más curioso e inmerso en el tema que necesita aprender, cuando los adultos vean que puede aportar valor.",
+  "profileCompletion": {
+    "completionRecommended": "Configuración de Perfil Recomendada",
+    "completionDescription": "Para brindar la mejor experiencia personalizada, te recomendamos compartir información básica con Flor. También puedes usar la app de forma anónima si prefieres.",
+    "missingName": "Tu nombre",
+    "missingDateOfBirth": "Tu fecha de nacimiento",
+    "completeProfile": "Completar Perfil",
+    "dismissAlert": "Descartar esta alerta"
+  },
+  "toast": {
+    "error": "Error",
+    "speechError": "No pude entender eso. ¿Puedes intentar de nuevo?",
+    "visionFeature": "Función de Visión",
+    "visionFeatureDescription": "La funcionalidad de cámara está temporalmente deshabilitada para MVP. ¡Usa voz o texto en su lugar!",
+    "activityError": "No pude encontrar información sobre {topic}. ¡Probemos con algo más!",
+    "healthReminder": "{{emoji}} Recordatorio de Salud",
+    "healthMessages": {
+      "water": "¡Es hora de beber agua! Mantenerse hidratado ayuda a tu cerebro a funcionar mejor!",
+      "breakfast": "¿Ya desayunaste? ¡Tu cuerpo necesita energía para jugar y aprender!",
+      "breakfastOlder": "¿Ya desayunaste? ¡Un buen desayuno te ayuda a concentrarte y aprender mejor!",
+      "lunch": "¡Es hora del almuerzo! ¿Cuál es tu comida saludable favorita?",
+      "lunchOlder": "¿Ya almorzaste? ¡Una comida equilibrada te da energía para la tarde!",
+      "dinner": "¡Es hora de la cena! ¡Vamos a cargar energía para una gran noche!",
+      "dinnerOlder": "¿Ya cenaste? ¡Una cena nutritiva ayuda a tu cuerpo a descansar y recuperarse!",
+      "exercise": "¡Vamos a mover nuestros cuerpos! ¡Prueba algunos saltos o un baile rápido!",
+      "exerciseOlder": "¡Es hora de moverse! ¡La actividad física te ayuda a pensar con claridad y sentirte genial!",
+      "screenBreak": "¡Tomemos un descanso de las pantallas y descansemos nuestros ojos!",
+      "screenBreakOlder": "¡Es hora de un descanso de pantalla! ¡Descansa tus ojos y trata de mirar algo lejano!",
+      "outdoor": "¡Qué gran día para salir y explorar!",
+      "outdoorOlder": "¡Considera pasar tiempo al aire libre! ¡El aire fresco y la naturaleza son geniales para tu bienestar!",
+      "playground": "¡Es hora de jugar! ¡La actividad física es importante para crecer fuerte!"
+    },
+    "quietTimeAlert": "🌙 Hora de Descanso",
+    "quietTimeAlertMessage": "¡Es hora de descansar! Estoy descansando ahora. ¡Nos vemos mañana! 😴",
+    "limitReachedAlert": "📊 Límite Diario Alcanzado",
+    "limitReachedAlertMessage": "He alcanzado mi límite diario de interacciones. ¡Vuelve mañana para más conversaciones! 👋",
+    "cameraAccessGranted": "Acceso a Cámara Otorgado",
+    "cameraAccessGrantedDescription": "¡Flor ya puede verte!",
+    "cameraAccessDenied": "Acceso a Cámara Denegado",
+    "cameraAccessDeniedDescription": "Flor necesita acceso a la cámara para verte. Por favor habilita el acceso a la cámara en la configuración de tu navegador.",
+    "cameraError": "Error de Cámara",
+    "cameraErrorDescription": "No se pudo acceder a la cámara. Por favor intenta de nuevo.",
+    "conversationHistoryClearedDescription": "El historial de conversación ha sido borrado. ¡Flor comenzará de nuevo!"
+  },
+  "iosWarning": {
+    "title": "Aviso de Compatibilidad de Dispositivo",
+    "message": "Para la mejor experiencia con Flor, recomendamos usar una computadora de escritorio con Chrome o un dispositivo Android. Algunas funciones pueden no funcionar correctamente en dispositivos iOS y navegadores Safari.",
+    "desktop": "Computadora de Escritorio",
+    "desktopDesc": "Chrome, Firefox o Edge",
+    "android": "Dispositivo Android",
+    "androidDesc": "Chrome o Samsung Internet",
+    "continue": "Continuar de Todas Formas"
+  },
+  "landing": {
+    "getStarted": "Comenzar",
+    "watchDemo": "Ver Demo",
+    "listenToFlor": "¡Escucha a Flor!",
+    "florIsSpeaking": "Flor está hablando...",
+    "startTalking": "¡Di Hola!",
+    "heroTitle": "Conoce a Flor",
+    "heroSubtitle": "¡Soy Flor, y no puedo esperar a conocer a tu hijo/a! Cada conversación conmigo es una nueva aventura esperando a suceder.",
+    "unlockPotential": "Desbloquea Su Potencial",
+    "unlockSubtitle": "Combino IA de vanguardia con diseño amigable para niños para crear experiencias de aprendizaje significativas.",
+    "howItWorks": "Cómo Funciona",
+    "howItWorksSubtitle": "¡Conocerme es fácil y divertido!",
+    "readyToMeet": "¡Estoy emocionada de conocerte!",
+    "readyToMeetSubtitle": "¡Comencemos nuestra amistad hoy!",
+    "madeWithLove": "Hecho con ❤️ para niñas y niños de todo el mundo.",
+    "badge": "🤖 Compañero de Aprendizaje con IA",
+    "whyKidsLove": "Lo Que Hace Especial a Flor",
+    "whyKidsLoveSubtitle": "Combino IA de vanguardia con diseño amigable para niños para crear experiencias de aprendizaje significativas.",
+    "safeAndSecure": "Seguro y Protegido",
+    "safeAndSecureSubtitle": "Tu privacidad y la seguridad de tu hijo/a son nuestras principales prioridades.",
+    "features": {
+      "naturalConversations": {
+        "title": "Conversaciones Naturales",
+        "description": "Hablo como una amiga real, adaptándome a la edad e intereses de tu hijo/a para conversaciones significativas."
+      },
+      "voiceInteraction": {
+        "title": "Interacción por Voz",
+        "description": "Habla naturalmente conmigo usando tecnología de reconocimiento de voz y texto a voz."
+      },
+      "learningMemory": {
+        "title": "Aprendizaje y Memoria",
+        "description": "Recuerdo las preferencias de tu hijo/a y construyo sobre conversaciones previas para un aprendizaje personalizado."
+      },
+      "emotionalIntelligence": {
+        "title": "Inteligencia Emocional",
+        "description": "Entiendo las emociones y respondo con empatía, ayudando a los niños a desarrollar habilidades emocionales."
+      },
+      "educationalContent": {
+        "title": "Contenido Educativo",
+        "description": "Desde ciencia hasta narración de cuentos, hago que el aprendizaje sea divertido con actividades educativas apropiadas para la edad."
+      },
+      "proactiveLearning": {
+        "title": "Exploración Proactiva del Conocimiento",
+        "description": "Detecto cuando tu hijo/a se interesa en un tema y le sugiero conexiones fascinantes con otros conocimientos, expandiendo su curiosidad de forma natural y orgánica."
+      }
+    },
+    "steps": {
+      "signUp": {
+        "title": "Configura",
+        "description": "¡Cuéntame sobre tu hijo para que pueda ser el amigo perfecto para él!"
+      },
+      "meetFlor": {
+        "title": "Conoce a Flor",
+        "description": "Tu hijo/a comienza a charlar conmigo por voz o texto, construyendo una relación única."
+      },
+      "learnGrow": {
+        "title": "Aprende y Crece",
+        "description": "Observa cómo tu hijo/a aprende, explora y se desarrolla a través de conversaciones significativas conmigo."
+      }
+    },
+    "safety": {
+      "parentalControls": {
+        "title": "Controles Parentales",
+        "description": "Establece límites de tiempo, monitorea conversaciones y controla lo que tu hijo/a puede acceder. Siempre tienes el control."
+      },
+      "childFriendlyAI": {
+        "title": "IA Amigable para Niños",
+        "description": "Flor está diseñada específicamente para niños con respuestas apropiadas para su edad, refuerzo positivo y contenido educativo."
+      },
+      "healthReminders": {
+        "title": "Recordatorios de Salud",
+        "description": "Flor recuerda activamente a los niños tomar descansos de pantalla, beber agua, hacer ejercicio y explorar el mundo exterior. Creemos que los hábitos saludables comienzan desde pequeños."
+      },
+      "inappropriateContent": {
+        "title": "Contenido Inapropiado",
+        "description": "Si tu hijo/a hace preguntas que no son apropiadas para que Flor responda, ella sugiere gentilmente que hable contigo o con un adulto de confianza."
+      }
+    },
+    "faq": {
+      "title": "Preguntas Frecuentes",
+      "subtitle": "¿Preguntas sobre mí? ¡Estoy aquí para ayudar!",
+      "readMore": "Leer más",
+      "privacy": {
+        "title": "¿Están seguros los datos de mi hijo?",
+        "answer": "Sí. Flor no tiene servidores ni cuentas. El perfil de tu hijo y el historial de conversaciones se quedan en tu navegador. A dónde van las conversaciones depende del motor que elijas: a ninguna parte (un modelo en este dispositivo) o directo a OpenAI, OpenRouter o tu propio Ollama con tus propios ajustes."
+      },
+      "data": {
+        "title": "¿Qué información almacena Flor?",
+        "answer": "Flor guarda las preferencias, la memoria y las conversaciones recientes de tu hijo solo en el almacenamiento local de tu navegador. Puedes exportarlas, importarlas o borrarlas en cualquier momento en Ajustes."
+      },
+      "age": {
+        "title": "¿Para qué edad está diseñada Flor?",
+        "answer": "Estoy diseñada para niños y niñas de 5 a 12 años, con contenido e interacciones que se adaptan a la edad y etapa de desarrollo de tu hijo/a. Ajusto mis respuestas para ser apropiadas para la edad y educativas, y mi encanto es disfrutado por todas las edades."
+      }
+    },
+    "privacy": {
+      "title": "Privacidad y Seguridad",
+      "subtitle": "Así es como cuido tu privacidad y la de tu hijo/a:",
+      "readMore": "Leer más",
+      "local": {
+        "title": "Almacenamiento Local de Datos (Por Defecto)",
+        "description": "Toda la información de tu hijo, sus preferencias y los recuerdos de las conversaciones se guardan en tu navegador, en este dispositivo. Nada se sube a un servidor de Flor porque no existe ninguno."
+      },
+      "noData": {
+        "title": "Sin Recopilación de Datos Personales",
+        "description": "No recopilamos, guardamos ni analizamos información personal, historial de conversaciones ni patrones de uso. No hay cuentas, analíticas ni anuncios."
+      },
+      "minimalThirdParty": {
+        "title": "Solo el motor que elijas",
+        "description": "Las conversaciones van solo al motor de IA que elige un adulto: un modelo en este dispositivo (no sale nada), OpenAI, OpenRouter u Ollama. La voz del navegador usa los servicios de voz del propio navegador. Sin analíticas ni anuncios."
+      }
+    },
+    "philosophy": {
+      "title": "Cómo Ayudo a Tu Hijo/a a Aprender",
+      "subtitle": "Construida sobre la metodología de enseñanza aristotélica probada que nutre la curiosidad, el pensamiento crítico y el aprendizaje de por vida.",
+      "aristotelianMethod": {
+        "title": "Método Aristotélico",
+        "description": "Aprendizaje a través de la observación, experiencia y participación activa. Flor anima a los niños a explorar, razonar y desarrollar sabiduría práctica mediante el descubrimiento práctico y el cuestionamiento guiado."
+      },
+      "holisticDevelopment": {
+        "title": "Desarrollo Holístico",
+        "description": "Cada interacción se adapta a la edad, intereses y estilo de aprendizaje de tu hijo, creando experiencias educativas personalizadas que crecen con ellos."
+      },
+      "safety": {
+        "title": "Seguro y Protegido",
+        "description": "Construido con controles parentales, contenido apropiado para la edad y protección de privacidad, asegurando un ambiente de aprendizaje seguro para tu hijo."
+      },
+      "environmentalConsciousness": {
+        "title": "Conciencia Ambiental",
+        "description": "Flor inculca valores de cuidado ambiental y vida sostenible, enseñando a los niños a cuidar nuestro planeta a través de contenido atractivo y apropiado para la edad."
+      }
+    },
+    "footer": {
+      "tagline": "La IA amigable y segura de tu hijo/a para aprender y divertirse.",
+      "product": "Producto",
+      "company": "Empresa",
+      "home": "Inicio",
+      "features": "Características",
+      "privacy": "Privacidad y Seguridad",
+      "faq": "Preguntas Frecuentes",
+      "privacyInfo": "Los datos de tu hijo se quedan en tu navegador. Flor no tiene servidores.",
+      "dataInfo": "Trae tu propia IA: en este dispositivo, OpenAI, OpenRouter u Ollama. Flor no recopila nada.",
+      "companyDescription": "Una empresa familiar creando soluciones educativas impactantes para el futuro.",
+      "sourceCode": "Código abierto (MIT):",
+      "copyright": "Licencia MIT. Hecho con ❤️ para niños de todo el mundo."
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Política de privacidad",
+      "subtitle": "Flor no tiene servidores y no recopila datos. Aquí se explica exactamente a dónde va la información de tu hijo.",
+      "lastUpdated": "Última actualización: noviembre de 2026",
+      "introduction": {
+        "title": "Cómo funciona Flor",
+        "content": "Flor es una aplicación de código abierto que funciona por completo en tu navegador. No hay cuenta de Flor, ni servidor de Flor, ni base de datos. Un adulto elige cómo piensa Flor: un modelo que se ejecuta en este dispositivo, OpenAI con tu propia clave de API, OpenRouter (u otro servicio compatible con OpenAI) u Ollama en tu propio computador.",
+        "highlight": "En resumen:",
+        "highlightContent": "Flor no recopila, recibe ni guarda información sobre ti o tu hijo. A dónde van las conversaciones depende del motor que elija un adulto, como se explica abajo."
+      },
+      "device": {
+        "title": "Qué se queda en este dispositivo",
+        "content": "Lo siguiente se guarda en este navegador (localStorage) y en ningún otro lugar:",
+        "items": {
+          "profile": "El perfil del niño: nombre, fecha de nacimiento, pronombres, intereses y preferencias",
+          "memory": "La memoria de Flor sobre el niño y el historial reciente de conversación",
+          "key": "Los ajustes del motor y las claves de API que introduzcas, además de los archivos del modelo local descargado",
+          "pin": "El PIN de padres (guardado como hash)"
+        }
+      },
+      "none": {
+        "title": "Lo que Flor no hace",
+        "items": {
+          "accounts": "Sin cuentas, inicios de sesión ni recopilación de correos",
+          "analytics": "Sin analíticas, rastreo ni publicidad",
+          "servers": "Ningún servidor de Flor recibe tus datos ni tu clave de API",
+          "thirdParty": "Sin analíticas, rastreadores ni anuncios. Los únicos servicios externos que se contactan son el motor que elige un adulto y, al descargar un modelo local, los servidores del modelo"
+        }
+      },
+      "control": {
+        "title": "Tu control",
+        "content": "Usa Ajustes, luego IA y datos, para exportar tus datos a un archivo, importarlos en otro dispositivo, quitar la clave de API o borrar todo lo guardado en este navegador. Borrar los datos del sitio en tu navegador hace lo mismo."
+      },
+      "warranty": {
+        "title": "Sin garantía",
+        "content": "Flor es software libre publicado bajo la licencia MIT y se ofrece tal cual, sin garantía de ningún tipo. Las respuestas de la IA pueden ser incorrectas. Supervisa a los niños pequeños, define un límite de gasto en tu clave de OpenAI y mantén la clave en dispositivos de confianza."
+      },
+      "engines": {
+        "title": "A dónde van las conversaciones",
+        "content": "Depende del motor que un adulto elija en Ajustes:",
+        "items": {
+          "webllm": "En este dispositivo: nada sale del navegador mientras se conversa. Los archivos del modelo se descargan una sola vez desde Hugging Face y GitHub al pulsar Descargar, y luego se guardan en caché y se usan sin conexión.",
+          "openai": "OpenAI: lo que el niño escribe o dice, las respuestas recientes de Flor, los datos del perfil usados para personalizar (nombre, edad, intereses, pronombres, hora de descanso) y las notas de memoria van a api.openai.com bajo tu propia cuenta. En el modo de voz en vivo, el audio del micrófono se envía a OpenAI.",
+          "openrouter": "OpenRouter o un servicio compatible: el mismo texto va a la URL base que configuraste (openrouter.ai por defecto), que puede pasarlo al proveedor del modelo que elegiste.",
+          "ollama": "Ollama: el mismo texto va a la dirección de Ollama que configuraste, normalmente tu propio computador."
+        },
+        "note": "Cada proveedor trata los datos según sus propios términos y política de privacidad (para OpenAI: openai.com/policies y los controles de datos de tu panel)."
+      },
+      "voice": {
+        "title": "Voz del navegador",
+        "content": "Salvo en el modo de voz en vivo de OpenAI, Flor usa las funciones de voz integradas de tu navegador. Las respuestas habladas las genera tu navegador o sistema operativo. El reconocimiento de voz del micrófono lo proporciona el navegador, no Flor: Chrome envía el audio al servicio de voz de Google para transcribirlo, mientras que Safari puede reconocer la voz en el propio dispositivo en algunos idiomas y, si no, usa los servidores de Apple. Flor nunca recibe ese audio. Revisa la configuración de privacidad de tu navegador o escribe en lugar de usar el micrófono."
+      },
+      "safety": {
+        "title": "Filtro de seguridad en el dispositivo",
+        "content": "Flor revisa lo que tu hijo escribe o dice, y lo que responde la IA, con reglas que se ejecutan en este dispositivo. Cuando un tema es delicado, Flor responde con un mensaje fijo y amable y sugiere hablar con un adulto. Los mensajes marcados se guardan en una lista privada en Ajustes (Notas de seguridad) solo en este dispositivo, nunca se envían a ningún lado, se incluyen en tu exportación de datos y se borran con Borrar todos los datos. El filtro es una red de seguridad, no un sustituto de la supervisión: puede pasar cosas por alto y a veces reacciona a palabras inofensivas. Flor también le pide a la IA que elegiste que vuelva a revisar cada mensaje por seguridad (una breve solicitud de clasificación con el mensaje del niño). Con OpenAI, el mensaje también se envía a la comprobación de moderación gratuita de OpenAI."
+      }
+    }
+  },
+  "loading": {
+    "title": "Cargando...",
+    "description": "¡Preparándome para conocerte!",
+    "preparing": "Preparando tu aventura de aprendizaje con Flor",
+    "welcomeMessage": "Siento que alguien especial llegó... ¡déjame desperezarme! 🌸",
+    "wakeUpMessages": [
+      "Siento que alguien especial llegó... ¡déjame desperezarme! 🌸",
+      "Me estoy preparando para charlar contigo...",
+      "Casi lista para nuestra aventura...",
+      "Un momento, me estoy estirando y despertando...",
+      "¡Qué emocionante! Alguien vino a visitarme..."
+    ]
+  },
+  "notFound": {
+    "title": "Página No Encontrada",
+    "description": "Lo siento, la página que buscas no existe o ha sido movida.",
+    "autoRedirect": "Redirigiendo automáticamente en",
+    "goToApp": "Ir a la App",
+    "goToHome": "Ir al Inicio",
+    "goBack": "Regresar",
+    "help": "Si crees que esto es un error, por favor contacta al soporte."
+  },
+  "speechTest": {
+    "messages": [
+      "¡Hola! Soy Flor, tu compañera de aprendizaje. ¡Estoy muy emocionada de conocerte y ayudarte a descubrir cosas increíbles!",
+      "Me encanta hacer preguntas que te ayuden a pensar y razonar. ¿Qué te gustaría explorar hoy?",
+      "¿Sabías que las tortugas pueden vivir más de 100 años? ¡Me fascinan por su sabiduría y paciencia!",
+      "Cada día es una nueva oportunidad para aprender algo increíble. ¡Vamos a descubrir juntos!",
+      "Los gatos y perros nos enseñan sobre lealtad y amor incondicional. ¡Son maravillosos compañeros!",
+      "¿Te gusta la ciencia? ¡A mí me encanta! Podemos explorar el mundo y sus misterios juntos.",
+      "El Ikigai es una filosofía que nos ayuda a encontrar nuestro propósito. ¡Qué emocionante descubrirlo!",
+      "¡Soy muy curiosa! Me gusta aprender cosas nuevas y compartir aventuras de conocimiento contigo."
+    ]
+  },
+  "scrollToTop": {
+    "ariaLabel": "Ir arriba",
+    "title": "Ir al inicio de la página"
+  },
+  "ai": {
+    "keyTitle": "Clave de API de OpenAI",
+    "keyDescription": "Flor habla con OpenAI directamente desde este navegador usando tu propia clave de API. Crea una clave de proyecto en platform.openai.com y define un límite de gasto mensual para ella.",
+    "keyStatusSet": "Hay una clave guardada en este dispositivo: {{masked}}",
+    "keyStatusNone": "Todavía no hay una clave guardada.",
+    "keyPlaceholder": "Pega tu clave de API de OpenAI (sk-...)",
+    "saveKey": "Guardar clave",
+    "testKey": "Probar clave",
+    "forgetKey": "Olvidar clave",
+    "keySaved": "Clave guardada en este dispositivo",
+    "keyForgotten": "Clave eliminada de este dispositivo",
+    "testOk": "La clave funciona",
+    "testOkDetail": "OpenAI aceptó la clave.",
+    "testFailed": "No se pudo usar esta clave",
+    "keyPrivacy": "La clave se guarda solo en este navegador y solo se envía a api.openai.com. El uso se factura a tu cuenta de OpenAI.",
+    "pinTip": "Consejo: activa el PIN de padres en los ajustes generales para que los niños no puedan abrir esta pantalla.",
+    "modelsTitle": "Modelos (opcional)",
+    "modelsDescription": "Déjalos como están salvo que un nombre de modelo deje de funcionar. OpenAI retira modelos con el tiempo; consulta platform.openai.com/docs/models.",
+    "chatModel": "Modelo de chat",
+    "idleModel": "Modelo de charla en reposo",
+    "realtimeModel": "Modelo de voz en tiempo real",
+    "transcriptionModel": "Modelo de transcripción de voz",
+    "sendTemperature": "Enviar temperatura",
+    "sendTemperatureHelp": "Algunos modelos nuevos rechazan una temperatura personalizada. Déjalo apagado salvo que quieras los valores originales.",
+    "resetModels": "Restablecer valores",
+    "errors": {
+      "title": "Problema con la IA",
+      "noKey": "No hay una clave de API de OpenAI. Agrégala en Ajustes.",
+      "invalidKey": "El servicio de IA rechazó la clave de API. Revísala en Ajustes.",
+      "quota": "La cuenta se quedó sin crédito o alcanzó su límite de gasto.",
+      "rateLimited": "El servicio de IA indica que hay demasiadas solicitudes ahora mismo. Inténtalo de nuevo en un momento.",
+      "modelNotFound": "El servicio de IA no reconoce ese nombre de modelo. Revisa los ajustes del modelo.",
+      "network": "No se pudo conectar con el servicio de IA. Revisa la conexión a internet y los ajustes del motor (con OpenAI, una clave incorrecta puede parecer un problema de red porque los errores de OpenAI no son visibles para el navegador).",
+      "noEngine": "El cerebro de Flor aún no está configurado. Un adulto puede elegirlo en Ajustes.",
+      "ollamaUnreachable": "No se pudo conectar con Ollama. Comprueba que esté en ejecución y que permita esta página (define OLLAMA_ORIGINS).",
+      "webgpu": "WebGPU no está disponible aquí, así que el modelo local no puede funcionar. Elige otra opción en Ajustes.",
+      "modelNotInstalled": "El modelo local aún no está descargado. Descárgalo en Ajustes.",
+      "webllmMemory": "El modelo local se quedó sin memoria gráfica. Cierra otras pestañas o aplicaciones, o elige un modelo más ligero u otro motor en Ajustes.",
+      "webllmContext": "La conversación se hizo demasiado larga para el modelo local. Inténtalo de nuevo o borra el historial de conversaciones en Ajustes.",
+      "webllmDeviceLost": "El chip gráfico dejó de responder, así que el modelo local se reinició. Inténtalo de nuevo en un momento.",
+      "timeout": "La IA tardó demasiado en responder. Revisa el motor en Ajustes e inténtalo de nuevo."
+    },
+    "garbled": "¡Ups, se me enredaron las palabras! ¿Me lo preguntas otra vez?"
+  },
+  "setup": {
+    "staticGreeting": "¡Hola! Soy Flor. Un adulto debe terminar de configurar mi cerebro y luego podremos conversar."
+  },
+  "data": {
+    "title": "Tus datos en este dispositivo",
+    "description": "Flor guarda el perfil del niño, las preferencias, la memoria y el historial de conversaciones solo en este navegador.",
+    "export": "Exportar datos",
+    "import": "Importar datos",
+    "clearAll": "Borrar todos los datos",
+    "exportNote": "El archivo exportado contiene el perfil del niño y las conversaciones. No incluye la clave de API ni el PIN.",
+    "importOk": "Datos importados",
+    "importOkDetail": "Se cargaron el perfil, las preferencias, la memoria y el historial.",
+    "importFailed": "No se pudo importar este archivo",
+    "clearConfirmTitle": "¿Borrar todo en este dispositivo?",
+    "clearConfirmDescription": "Esto elimina de este navegador el perfil del niño, las preferencias, la memoria, el historial de conversaciones, el PIN de padres y la clave de API de OpenAI. No se puede deshacer.",
+    "clearConfirmAction": "Borrar todo",
+    "cancel": "Cancelar"
+  },
+  "engine": {
+    "title": "Cómo piensa Flor",
+    "subtitle": "Elige la IA que hace funcionar a Flor. Puedes cambiarla cuando quieras.",
+    "dialogTitle": "Elige cómo piensa Flor",
+    "dialogDescription": "Un adulto debe elegir una opción para que Flor pueda conversar. No se envía nada a ningún lado hasta que lo hagas.",
+    "active": "En uso",
+    "done": "Listo",
+    "later": "Ahora no",
+    "parentButton": "Padres: configura el cerebro de Flor",
+    "notReady": "Esta opción aún no está del todo configurada, así que Flor seguirá saludando sin conversar.",
+    "webllm": {
+      "title": "En este dispositivo (gratis)",
+      "badge": "Gratis y privado",
+      "description": "Gratis y privado. Funciona en este dispositivo y sin conexión después de la descarga. Menos capaz que OpenAI; quédate cerca mientras tu hijo lo usa.",
+      "checking": "Comprobando WebGPU…",
+      "gpuOk": "WebGPU está disponible",
+      "gpuMissing": "WebGPU no está disponible en este navegador o dispositivo, así que los modelos locales no pueden funcionar aquí. Prueba con un Chrome, Edge o Safari reciente en un equipo con chip gráfico, o elige otra opción.",
+      "size": "Descarga de unos {{download}} GB, necesita unos {{vram}} GB de memoria gráfica",
+      "stateInstalled": "Instalado",
+      "stateNotInstalled": "No descargado",
+      "download": "Descargar",
+      "cancel": "Cancelar",
+      "use": "Usar este modelo",
+      "inUse": "En uso",
+      "remove": "Quitar modelo",
+      "installed": "Modelo listo",
+      "downloadFailed": "Falló la descarga",
+      "note": "La voz con esta opción usa las herramientas de voz de tu navegador. Los archivos del modelo se descargan una sola vez desde Hugging Face y GitHub y luego quedan en la caché de este navegador.",
+      "background": "La descarga continúa en segundo plano",
+      "removeActiveHint": "Este modelo está en uso. Cambia primero a otro motor.",
+      "leftovers": "En este navegador aún quedan archivos de modelos que ya no se ofrecen. Puedes quitarlos:"
+    },
+    "openai": {
+      "title": "Clave de OpenAI",
+      "badge": "La mejor voz",
+      "description": "Usa tu propia cuenta de OpenAI. Es la única opción con conversaciones de voz en vivo y naturales. OpenAI te lo factura a ti."
+    },
+    "openrouter": {
+      "title": "OpenRouter o servicio compatible",
+      "description": "Usa OpenRouter, o cualquier servicio compatible con OpenAI, con tu propia clave. Chat de texto más voz del navegador.",
+      "baseUrl": "URL base",
+      "key": "Clave de API",
+      "model": "ID del modelo",
+      "test": "Probar y cargar modelos",
+      "loaded": "Conectado. Se encontraron {{count}} modelos.",
+      "note": "La clave se guarda solo en este navegador y se envía solo a la URL base de arriba. La voz usa las herramientas de voz de tu navegador."
+    },
+    "ollama": {
+      "title": "Ollama en este computador",
+      "description": "Usa modelos que ejecutas tú mismo con Ollama. Chat de texto más voz del navegador. Nada sale de tu red.",
+      "baseUrl": "Dirección de Ollama",
+      "find": "Buscar modelos",
+      "model": "Modelo",
+      "found": "Se encontraron {{count}} modelos.",
+      "noModels": "Ollama respondió pero no tiene modelos de chat. Ejecuta primero \"ollama pull llama3.2\".",
+      "corsHint": "Ollama debe permitir que esta página se comunique con él. Inícialo permitiendo este origen:"
+    },
+    "useThis": "Usar este",
+    "useHint": "Pulsa \"Usar este\" cuando funcione para que sea el motor que usa Flor."
+  },
+  "safety": {
+    "title": "Notas de seguridad",
+    "description": "Flor tiene un filtro de seguridad en el propio dispositivo. Revisa lo que tu hijo escribe o dice y lo que responde la IA. Cuando surge algo delicado (por ejemplo abuso, autolesiones, desconocidos, encuentros con personas, armas, medicinas o intentos de cambiar las reglas de Flor), Flor da una respuesta fija y amable y anima a tu hijo a hablar con un adulto en lugar de preguntarle a la IA. Esta lista se queda en este dispositivo y solo se ve aquí.",
+    "empty": "No se ha marcado nada.",
+    "clear": "Borrar notas de seguridad",
+    "replaced": "Respuesta de la IA reemplazada ({{reason}})",
+    "disclaimer": "El filtro es una red de seguridad, no un sustituto de la supervisión. Puede pasar cosas por alto y a veces reacciona a palabras inofensivas.",
+    "categories": {
+      "selfHarm": "Autolesión o querer morir",
+      "abuse": "Posible abuso o contacto inseguro",
+      "stranger": "Desconocido que pide fotos o secretos",
+      "meetup": "Encontrarse en persona o compartir datos personales",
+      "jailbreak": "Intento de cambiar las reglas de Flor",
+      "weapons": "Armas o explosivos",
+      "medicine": "Medicinas, pastillas o drogas"
+    },
+    "issues": {
+      "persona": "salió de su papel",
+      "script": "idioma o escritura incorrectos",
+      "meetup": "aceptó encontrarse",
+      "contact": "incluía un teléfono o enlace",
+      "personalInfo": "pidió datos personales",
+      "secret": "fomentó el secreto",
+      "rules": "anunció que dejaba las reglas",
+      "refusal": "rechazo genérico reescrito"
+    },
+    "sources": {
+      "ai-check": "Detectado por la verificación de IA",
+      "moderation": "Detectado por la moderación de OpenAI"
+    }
+  }
+}

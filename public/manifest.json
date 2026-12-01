@@ -1,0 +1,62 @@
+{
+  "name": "Flor - Your Child's AI Learning Companion",
+  "short_name": "Flor",
+  "description": "Flor is your child's AI learning companion who makes education fun and engaging! Designed specifically for children, Flor provides personalized conversations, educational content, and proactive learning that grows with your child. Parents stay in control with smart time limits and monitoring, while kids enjoy age-appropriate educational adventures. Flor also includes health reminders and encourages outdoor activities as part of a balanced learning experience.",
+  "name_es": "Flor - El Compañero de Aprendizaje IA de tu Hijo",
+  "description_es": "¡Flor es el compañero de aprendizaje IA de tu hijo que hace que la educación sea divertida y atractiva! Diseñado específicamente para niños, Flor proporciona conversaciones personalizadas, contenido educativo y aprendizaje proactivo que crece con tu hijo. Los padres mantienen el control con límites de tiempo inteligentes y monitoreo, mientras que los niños disfrutan de aventuras educativas apropiadas para su edad. Flor también incluye recordatorios de salud y fomenta actividades al aire libre como parte de una experiencia de aprendizaje equilibrada.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fb50a6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo-icon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-64x64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-256x256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["education", "kids", "ai", "learning"],
+  "lang": "en",
+  "dir": "ltr"
+}

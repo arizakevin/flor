@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- App Icons for PWA -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo-icon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo-icon-512x512.png" />
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- App Name -->
+    <title id="page-title">Flor - Your Child's AI Learning Companion</title>
+    <meta id="page-description" name="description" content="Flor is your child's AI learning companion who makes education fun and engaging! Designed specifically for children, Flor provides personalized conversations, educational content, and proactive learning that grows with your child. Parents stay in control with smart time limits and monitoring, while kids enjoy age-appropriate educational adventures. Flor also includes health reminders and encourages outdoor activities as part of a balanced learning experience." />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="AI learning companion, children education, educational AI, kids learning, personalized learning, parent controls, educational technology, child development, learning assistant, educational companion" />
+    <meta name="author" content="Chelone Labs, LLC" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+    
+    <!-- Theme and Color -->
+    <meta name="theme-color" content="#fb50a6" />
+    <meta name="color-scheme" content="light" />
+    <meta name="msapplication-TileColor" content="#fb50a6" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Flor - Your Child's AI Learning Companion" />
+    <meta property="og:description" content="Flor is your child's AI learning companion who makes education fun and engaging! Designed specifically for children with parent controls and educational focus." />
+    <meta property="og:site_name" content="Flor" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Flor - Your Child's AI Learning Companion" />
+    <meta name="twitter:description" content="Flor is your child's AI learning companion who makes education fun and engaging! Designed specifically for children with parent controls and educational focus." />
+    
+    
+    <!-- Multilingual Metadata Script -->
+    <script>
+      // Metadata translations
+      const metadata = {
+        en: {
+          title: "Flor - Your Child's AI Learning Companion",
+          description: "Flor is your child's AI learning companion who makes education fun and engaging! Designed specifically for children, Flor provides personalized conversations, educational content, and proactive learning that grows with your child. Parents stay in control with smart time limits and monitoring, while kids enjoy age-appropriate educational adventures. Flor also includes health reminders and encourages outdoor activities as part of a balanced learning experience.",
+          ogTitle: "Flor - Your Child's AI Learning Companion",
+          ogDescription: "Flor is your child's AI learning companion who makes education fun and engaging! Designed specifically for children with parent controls and educational focus.",
+          twitterTitle: "Flor - Your Child's AI Learning Companion",
+          twitterDescription: "Flor is your child's AI learning companion who makes education fun and engaging! Designed specifically for children with parent controls and educational focus.",
+          keywords: "AI learning companion, children education, educational AI, kids learning, personalized learning, parent controls, educational technology, child development, learning assistant, educational companion"
+        },
+        es: {
+          title: "Flor - El Compañero de Aprendizaje IA de tu Hijo",
+          description: "¡Flor es el compañero de aprendizaje IA de tu hijo que hace que la educación sea divertida y atractiva! Diseñado específicamente para niños, Flor proporciona conversaciones personalizadas, contenido educativo y aprendizaje proactivo que crece con tu hijo. Los padres mantienen el control con límites de tiempo inteligentes y monitoreo, mientras que los niños disfrutan de aventuras educativas apropiadas para su edad. Flor también incluye recordatorios de salud y fomenta actividades al aire libre como parte de una experiencia de aprendizaje equilibrada.",
+          ogTitle: "Flor - El Compañero de Aprendizaje IA de tu Hijo",
+          ogDescription: "¡Flor es el compañero de aprendizaje IA de tu hijo que hace que la educación sea divertida y atractiva! Diseñado específicamente para niños con controles parentales y enfoque educativo.",
+          twitterTitle: "Flor - El Compañero de Aprendizaje IA de tu Hijo",
+          twitterDescription: "¡Flor es el compañero de aprendizaje IA de tu hijo que hace que la educación sea divertida y atractiva! Diseñado específicamente para niños con controles parentales y enfoque educativo.",
+          keywords: "compañero de aprendizaje IA, educación infantil, IA educativa, aprendizaje para niños, aprendizaje personalizado, controles parentales, tecnología educativa, desarrollo infantil, asistente de aprendizaje, compañero educativo"
+        }
+      };
+
+      // Detect browser language and update metadata
+      function updateMetadata() {
+        const browserLang = navigator.language || navigator.userLanguage || 'en';
+        const primaryLang = browserLang.split('-')[0].toLowerCase();
+        const lang = (primaryLang === 'es') ? 'es' : 'en';
+        
+        if (metadata[lang]) {
+          const data = metadata[lang];
+          
+          // Update basic metadata
+          const titleElement = document.getElementById('page-title');
+          const descElement = document.getElementById('page-description');
+          
+          if (titleElement) titleElement.textContent = data.title;
+          if (descElement) descElement.setAttribute('content', data.description);
+          
+          // Update keywords
+          const keywordsMeta = document.querySelector('meta[name="keywords"]');
+          if (keywordsMeta) keywordsMeta.setAttribute('content', data.keywords);
+          
+          // Update Open Graph metadata
+          const ogTitle = document.querySelector('meta[property="og:title"]');
+          const ogDesc = document.querySelector('meta[property="og:description"]');
+          const ogImage = document.querySelector('meta[property="og:image"]');
+          const ogLocale = document.querySelector('meta[property="og:locale"]');
+          
+          if (ogTitle) ogTitle.setAttribute('content', data.ogTitle);
+          if (ogDesc) ogDesc.setAttribute('content', data.ogDescription);
+          if (ogImage) ogImage.setAttribute('content', data.ogImage);
+          if (ogLocale) ogLocale.setAttribute('content', lang === 'es' ? 'es_ES' : 'en_US');
+          
+          // Update Twitter Card metadata
+          const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+          const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+          const twitterImage = document.querySelector('meta[name="twitter:image"]');
+          
+          if (twitterTitle) twitterTitle.setAttribute('content', data.twitterTitle);
+          if (twitterDesc) twitterDesc.setAttribute('content', data.twitterDescription);
+          if (twitterImage) twitterImage.setAttribute('content', data.twitterImage);
+          
+          // Update HTML lang attribute
+          document.documentElement.lang = lang;
+        }
+      }
+
+      // Update metadata on page load
+      document.addEventListener('DOMContentLoaded', updateMetadata);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
