@@ -1440,6 +1440,21 @@ export default function InteractionArea({
     }
   }, [i18n.language, preferences, setRobotExpression, setStatusMessage, setRobotStatus, setIsSleeping, setIsSpeaking, setResponseText, t, toast, planAwareLimits, stopRealtimeCall]);
 
+  // In the turn-based (text + browser voice) flow, a user action wakes Flor from
+  // an idle nap. Sleep caused by parent limits or quiet time still blocks.
+  // Returns true when Flor is awake and may respond.
+  const wakeForUserAction = useCallback((): boolean => {
+    if (!isSleeping) return true;
+    const status = planAwareLimits.getLimitStatus();
+    if (!status.canInteract) {
+      setResponseText(t("robot.sleeping"));
+      return false;
+    }
+    setIsSleeping(false);
+    setRobotExpression("happy");
+    return true;
+  }, [isSleeping, setIsSleeping, setRobotExpression, setResponseText, t]);
+
   // Handle manual text input from the form
   const handleManualInput = useCallback(
     async (text: string) => {
@@ -1467,8 +1482,7 @@ export default function InteractionArea({
       }
 
       // 3. Fallback: turn-based flow (browser speech) when Realtime is unavailable or TTS is off
-      if (isSleeping) {
-        setResponseText(t("robot.sleeping"));
+      if (!wakeForUserAction()) {
         return;
       }
 
@@ -1530,6 +1544,7 @@ export default function InteractionArea({
       }
     },
     [
+      wakeForUserAction,
       i18n.language,
       realtimeAvailable,
       isSleeping,
@@ -1583,8 +1598,7 @@ export default function InteractionArea({
     }
 
     // Fallback: turn-based flow (browser speech) when Realtime is unavailable or TTS is off
-    if (isSleeping) {
-      setResponseText(t("robot.sleeping"));
+    if (!wakeForUserAction()) {
       return;
     }
 
@@ -1616,6 +1630,7 @@ export default function InteractionArea({
 
     toggleListening();
   }, [
+    wakeForUserAction,
     updateInteraction,
     isSpeechRecognitionSupported,
     toggleListening,
@@ -1675,8 +1690,7 @@ export default function InteractionArea({
     }
 
     // Check if robot is sleeping due to limits
-    if (isSleeping) {
-      setResponseText(t("robot.sleeping"));
+    if (!wakeForUserAction()) {
       return;
     }
 
@@ -1701,6 +1715,7 @@ export default function InteractionArea({
 
     speakWithRobotVoice(responseText);
   }, [
+    wakeForUserAction,
     responseText,
     isSpeakingLocal,
     isSleeping,
@@ -1846,8 +1861,7 @@ export default function InteractionArea({
     async (topic: string) => {
       // Realtime available: wake from sleep to handle activity via Realtime
       // Unauthenticated users who are sleeping: block interaction
-      if (isSleeping && !(realtimeAvailable && preferences.enableTTS)) {
-        setResponseText(t("robot.sleeping"));
+      if (!(realtimeAvailable && preferences.enableTTS) && !wakeForUserAction()) {
         return;
       }
 
@@ -2142,6 +2156,7 @@ export default function InteractionArea({
       }
     },
     [
+      wakeForUserAction,
       updateInteraction,
       preferences,
       i18n.language,

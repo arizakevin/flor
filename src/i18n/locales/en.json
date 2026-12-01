@@ -742,7 +742,7 @@
       },
       "safety": {
         "title": "On-device safety filter",
-        "content": "Flor checks what your child types or says, and what the AI replies, with rules that run on this device. When a topic is sensitive, Flor answers with a fixed, kind message and suggests talking to a grown-up. Flagged messages are kept in a private list in Settings (Safety notes) on this device only, are never sent anywhere, are included in your data export and are erased with Clear all data. The filter is a safety net, not a replacement for supervision: it can miss things and sometimes reacts to harmless words. Flor also asks the AI you chose to double-check each message for safety (a short classification request with the child's message). With OpenAI, the message is also sent to OpenAI's free moderation check."
+        "content": "Flor checks what your child types or says, and what the AI replies, with rules that run on this device. When a topic is sensitive, Flor answers with a fixed, kind message and suggests talking to a grown-up. Flagged messages are kept in a private list in Settings (Safety notes) on this device only, are never sent anywhere, are included in your data export and are erased with Clear all data. The filter is a safety net, not a replacement for supervision: it can miss things and sometimes reacts to harmless words. Flor also asks the AI you chose to double-check each message for safety (a short classification request with the child's message)."
       }
     }
   },

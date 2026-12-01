@@ -122,9 +122,10 @@ async function defaultClassify(text: string): Promise<string> {
   });
 }
 
-async function defaultModerate(text: string): Promise<SafetyCategory | null> {
-  const { moderate } = await import("./moderation");
-  return moderate(text);
+// OpenAI's /v1/moderations endpoint does not allow browser (CORS) requests, so it
+// cannot be called from Flor. The AI check above covers this case on every engine.
+async function defaultModerate(): Promise<SafetyCategory | null> {
+  return null;
 }
 
 async function defaultPrepare(engine: EngineId): Promise<void> {

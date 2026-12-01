@@ -742,7 +742,7 @@
       },
       "safety": {
         "title": "Filtro de seguridad en el dispositivo",
-        "content": "Flor revisa lo que tu hijo escribe o dice, y lo que responde la IA, con reglas que se ejecutan en este dispositivo. Cuando un tema es delicado, Flor responde con un mensaje fijo y amable y sugiere hablar con un adulto. Los mensajes marcados se guardan en una lista privada en Ajustes (Notas de seguridad) solo en este dispositivo, nunca se envían a ningún lado, se incluyen en tu exportación de datos y se borran con Borrar todos los datos. El filtro es una red de seguridad, no un sustituto de la supervisión: puede pasar cosas por alto y a veces reacciona a palabras inofensivas. Flor también le pide a la IA que elegiste que vuelva a revisar cada mensaje por seguridad (una breve solicitud de clasificación con el mensaje del niño). Con OpenAI, el mensaje también se envía a la comprobación de moderación gratuita de OpenAI."
+        "content": "Flor revisa lo que tu hijo escribe o dice, y lo que responde la IA, con reglas que se ejecutan en este dispositivo. Cuando un tema es delicado, Flor responde con un mensaje fijo y amable y sugiere hablar con un adulto. Los mensajes marcados se guardan en una lista privada en Ajustes (Notas de seguridad) solo en este dispositivo, nunca se envían a ningún lado, se incluyen en tu exportación de datos y se borran con Borrar todos los datos. El filtro es una red de seguridad, no un sustituto de la supervisión: puede pasar cosas por alto y a veces reacciona a palabras inofensivas. Flor también le pide a la IA que elegiste que vuelva a revisar cada mensaje por seguridad (una breve solicitud de clasificación con el mensaje del niño)."
       }
     }
   },

@@ -48,7 +48,7 @@ self-harm, strangers asking for photos or secrets, meeting people or sharing
 personal details, weapons, medicine and drugs, attempts to change Flor's rules)
 get a fixed, kind answer that tells the child to talk to a grown-up. Replies that
 leave Flor's role, switch script or language, agree to meet, include phone numbers
-or links, or ask for personal details are replaced. Behind the pattern rules, Flor also asks the chosen AI to double-check each message for safety (one short classification request; with OpenAI it also uses OpenAI's free moderation check). Hits are marked in the safety notes. Flagged messages are kept in
+or links, or ask for personal details are replaced. Behind the pattern rules, Flor also asks the chosen AI to double-check each message for safety (one short classification request). Hits are marked in the safety notes. Flagged messages are kept in
 a private list in Settings, "AI & Data", "Safety notes" (local only, included in
 the export, erased by "Clear all data"). Run the rule tests with `npm test`.
 
