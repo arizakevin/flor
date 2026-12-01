@@ -3,6 +3,14 @@ import { createRealtimeClientSecret, OpenAIError } from "@/lib/ai/openai";
 import { describeOpenAIError } from "@/lib/ai/errors";
 import { AI_ERROR_EVENT } from "@/lib/ai/events";
 import i18next from "i18next";
+import { usePreferences } from "@/lib/preferences";
+import workletUrl from "./pitchShifter.worklet.ts?worker&url";
+import { RobotVoiceChain } from "./robotVoiceChain";
+import {
+  decideAudioPath,
+  normalizeVoiceSettings,
+  type VoiceSettings,
+} from "./robotVoiceParams";
 import { guardInput, replyForRisk, riskCheck, useSafetyLog, checkOutput, type GuardContext } from "@/lib/ai/safety";
 import { getVoiceSystemPrompt } from "@/lib/ai/voicePrompts";
 
@@ -44,6 +52,13 @@ export class RealtimeFlorAdapter {
   private animFrameId: number | null = null;
   private currentResponseId: string | null = null;
   private cfg: RealtimeStartConfig | null = null;
+  // Robot-girl voice: remote stream -> pitch shifter -> robot effect (Web Audio)
+  private chain: RobotVoiceChain | null = null;
+  private chainFailed = false;
+  private remoteStream: MediaStream | null = null;
+  private voiceSettings: VoiceSettings = normalizeVoiceSettings({});
+  private unsubscribePrefs: (() => void) | null = null;
+  private chainBusy = false;
   /**
    * Safety layer: the model only answers after the child's transcript passed
    * the input check (server VAD does not auto-create responses). Falls back to
@@ -62,6 +77,11 @@ export class RealtimeFlorAdapter {
     this.callbacks = callbacks;
     this.cfg = config;
     this.muted = false;
+    this.chainFailed = false;
+    this.startVoiceSettings();
+    // One shared AudioContext (lip-sync analysers + effect chain). Created
+    // during the call-start gesture and resumed so playback is not suspended.
+    this.ensureAudioContext();
     callbacks.onStateChange("connecting");
 
     try {
@@ -96,6 +116,11 @@ export class RealtimeFlorAdapter {
     this.pc = null;
     for (const t of this.localStream?.getTracks() ?? []) t.stop();
     this.localStream = null;
+    this.unsubscribePrefs?.();
+    this.unsubscribePrefs = null;
+    this.chain?.dispose();
+    this.chain = null;
+    this.remoteStream = null;
     this.audioEl?.pause();
     this.audioEl = null;
     this.audioCtx?.close();
@@ -107,7 +132,9 @@ export class RealtimeFlorAdapter {
 
   /** Interrupt AI speech: stop playback, cancel response (if active), unmute mic. Used when eco mode + user presses Listen/Stop. */
   interrupt(): void {
-    this.audioEl?.pause();
+    // With the effect chain the element stays playing (muted); silence the chain briefly instead
+    if (this.chain) this.chain.muteFor(400, this.voiceSettings);
+    else this.audioEl?.pause();
     // Only send response.cancel when we have an active response - avoids "no active response found" when
     // the server already finished but WebRTC audio is still playing from the buffer.
     if (this.dc?.readyState === "open" && this.currentResponseId) {
@@ -247,7 +274,9 @@ export class RealtimeFlorAdapter {
     this.pc.ontrack = (event) => {
       if (this.audioEl && event.streams[0]) {
         this.audioEl.srcObject = event.streams[0];
+        this.remoteStream = event.streams[0];
         this.setupOutputAnalyser(event.streams[0]);
+        void this.applyVoicePath();
       }
     };
 
@@ -425,9 +454,89 @@ export class RealtimeFlorAdapter {
     }
   }
 
+  /** Read voice settings from preferences and follow changes live during the call. */
+  private startVoiceSettings(): void {
+    const read = (): VoiceSettings => {
+      const p = usePreferences.getState();
+      return normalizeVoiceSettings({
+        style: p.florVoiceStyle,
+        pitch: p.florVoicePitch,
+        robot: p.florVoiceRobot,
+      });
+    };
+    this.voiceSettings = read();
+    this.unsubscribePrefs?.();
+    this.unsubscribePrefs = usePreferences.subscribe(() => {
+      const next = read();
+      const cur = this.voiceSettings;
+      if (next.style === cur.style && next.pitch === cur.pitch && next.robot === cur.robot) return;
+      this.voiceSettings = next;
+      if (this.chain) this.chain.update(next);
+      else void this.applyVoicePath();
+    });
+  }
+
+  private ensureAudioContext(): AudioContext | null {
+    try {
+      if (!this.audioCtx) this.audioCtx = new AudioContext();
+      if (this.audioCtx.state === "suspended") void this.audioCtx.resume();
+      return this.audioCtx;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Route the remote voice through the robot-girl chain when enabled. The
+   * <audio> element stays attached (Chrome only feeds WebRTC audio to Web
+   * Audio that way) but is muted while the chain plays. Any failure falls back
+   * to plain <audio> playback so voice never breaks.
+   */
+  private async applyVoicePath(): Promise<void> {
+    const el = this.audioEl;
+    const stream = this.remoteStream;
+    if (!el || !stream || this.chainBusy) return;
+
+    const path = decideAudioPath({
+      style: this.voiceSettings.style,
+      hasAudioWorklet:
+        typeof AudioWorkletNode !== "undefined" && !!this.audioCtx?.audioWorklet,
+      chainFailed: this.chainFailed,
+    });
+
+    if (this.chain) {
+      el.muted = true;
+      return;
+    }
+    if (path === "plain") {
+      el.muted = false;
+      return;
+    }
+
+    this.chainBusy = true;
+    try {
+      const ctx = this.ensureAudioContext();
+      if (!ctx) throw new Error("No AudioContext");
+      const source = ctx.createMediaStreamSource(stream);
+      const chain = await RobotVoiceChain.create(ctx, source, workletUrl, this.voiceSettings);
+      if (!this.audioEl) {
+        chain.dispose();
+        return;
+      }
+      this.chain = chain;
+      el.muted = true;
+      void el.play().catch(() => undefined);
+    } catch {
+      this.chainFailed = true;
+      el.muted = false;
+    } finally {
+      this.chainBusy = false;
+    }
+  }
+
   private setupInputAnalyser(stream: MediaStream): void {
     try {
-      this.audioCtx = new AudioContext();
+      this.audioCtx = this.ensureAudioContext() ?? new AudioContext();
       const source = this.audioCtx.createMediaStreamSource(stream);
       this.analyserNode = this.audioCtx.createAnalyser();
       this.analyserNode.fftSize = 256;

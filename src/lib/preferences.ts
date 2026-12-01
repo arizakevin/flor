@@ -51,6 +51,9 @@ interface PreferencesState {
   enableSoundEffects: boolean; // Enable/disable sound effects
   enableTTS: boolean; // Enable/disable text-to-speech
   preferredRealtimeVoice: string; // OpenAI Realtime voice for live calls
+  florVoiceStyle: "robot" | "natural"; // Robot-girl effect chain on realtime voice, or the raw voice
+  florVoicePitch: number; // Semitones added by the robot voice (0 to 8)
+  florVoiceRobot: number; // Robot effect amount in percent (0 to 100)
   muteMicWhileAISpeaks: boolean; // Mute mic during AI speech to reduce echo (disables interrupt when on)
 
   // UI Settings
@@ -185,6 +188,9 @@ const initialState: PreferencesState = {
   enableSoundEffects: true, // Default to enabling sound effects
   enableTTS: true, // Default to enabling text-to-speech
   preferredRealtimeVoice: "coral", // Warm, feminine default
+  florVoiceStyle: "robot",
+  florVoicePitch: 4,
+  florVoiceRobot: 35,
   muteMicWhileAISpeaks: true, // Default on (eco mode): reduce echo, enable Listen/Stop to interrupt
 
   // UI Settings
@@ -676,6 +682,9 @@ const usePreferences = create<PreferencesStore>()(
           ...p,
           // Echo reduction - migrate undefined to true for existing users
           muteMicWhileAISpeaks: pick("muteMicWhileAISpeaks", true),
+          florVoiceStyle: pick("florVoiceStyle", "robot"),
+          florVoicePitch: pick("florVoicePitch", 4),
+          florVoiceRobot: pick("florVoiceRobot", 35),
           // User-changeable settings - explicit merge for migration safety
           enableSoundEffects: pick("enableSoundEffects", true),
           showPresetButtons: pick("showPresetButtons", true),

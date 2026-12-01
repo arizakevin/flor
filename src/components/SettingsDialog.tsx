@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { Slider } from "@/components/ui/slider";
 import { scrollToTop } from "@/lib/scrollUtils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -583,6 +584,71 @@ export function SettingsDialog({
                       <SelectItem value="sage">Sage</SelectItem>
                     </SelectContent>
                   </Select>
+                </div>
+
+                {/* Flor's voice style: robot-girl effect (OpenAI live voice only) */}
+                <div className="space-y-3">
+                  <div className="space-y-1">
+                    <Label htmlFor="florVoiceStyle">
+                      {t("settings.voiceStyle", "Flor's voice")}
+                    </Label>
+                    <p className="text-sm text-muted-foreground">
+                      {t("settings.voiceStyleDescription", "A more robotic, child-like sound for live voice with OpenAI.")}
+                    </p>
+                  </div>
+                  <Select
+                    value={preferences.florVoiceStyle}
+                    onValueChange={(value) =>
+                      preferences.setState((state) => ({
+                        ...state,
+                        florVoiceStyle: value === "natural" ? "natural" : "robot",
+                      }))
+                    }
+                  >
+                    <SelectTrigger id="florVoiceStyle" className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="robot">{t("settings.voiceStyleRobot", "Robot girl (default)")}</SelectItem>
+                      <SelectItem value="natural">{t("settings.voiceStyleNatural", "Natural")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {preferences.florVoiceStyle === "robot" && (
+                    <div className="space-y-4 pt-1">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <Label>{t("settings.voicePitch", "Pitch")}</Label>
+                          <span className="text-sm text-muted-foreground">
+                            +{preferences.florVoicePitch} {t("settings.voicePitchUnit", "semitones")}
+                          </span>
+                        </div>
+                        <Slider
+                          min={0}
+                          max={8}
+                          step={1}
+                          value={[preferences.florVoicePitch]}
+                          onValueChange={([v]) =>
+                            preferences.setState((state) => ({ ...state, florVoicePitch: v }))
+                          }
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <Label>{t("settings.voiceRobotAmount", "Robot effect")}</Label>
+                          <span className="text-sm text-muted-foreground">{preferences.florVoiceRobot}%</span>
+                        </div>
+                        <Slider
+                          min={0}
+                          max={100}
+                          step={5}
+                          value={[preferences.florVoiceRobot]}
+                          onValueChange={([v]) =>
+                            preferences.setState((state) => ({ ...state, florVoiceRobot: v }))
+                          }
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Reduce echo when Flor speaks (mute mic during AI speech) */}

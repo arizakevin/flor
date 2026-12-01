@@ -281,8 +281,8 @@
     "soundEffects": "Efectos de Sonido",
     "soundEffectsDescription": "Activar o desactivar los efectos de sonido de Flor",
     "enableSoundEffects": "Activar efectos de sonido",
-    "florsVoice": "Voz de Flor",
-    "florsVoiceDescription": "Voz utilizada al hablar con Flor en modo en vivo.",
+    "florsVoice": "Voz base",
+    "florsVoiceDescription": "Voz de OpenAI utilizada al hablar con Flor en modo en vivo.",
     "muteMicWhileAISpeaks": "Reducir eco cuando Flor habla",
     "muteMicWhileAISpeaksDescription": "Silenciar tu micrófono mientras Flor habla para reducir el eco. Desactiva para poder interrumpir a Flor cuando quieras.",
     "showPresetButtons": "Mostrar botones de actividades",
@@ -383,7 +383,14 @@
     "pinEraseConfirmTitle": "¿Estás seguro?",
     "pinEraseConfirmDescription": "Esto elimina de forma permanente el perfil del niño, la memoria, las conversaciones, la clave de API y el PIN de este dispositivo. Para confirmar, escribe {{word}} abajo.",
     "validationError": "Valor no válido",
-    "hourlyExceedsDaily": "El límite por hora no puede ser mayor que el límite diario."
+    "hourlyExceedsDaily": "El límite por hora no puede ser mayor que el límite diario.",
+    "voiceStyle": "Voz de Flor",
+    "voiceStyleDescription": "Un sonido más robótico e infantil para la voz en vivo con OpenAI.",
+    "voiceStyleRobot": "Robot niña (predeterminada)",
+    "voiceStyleNatural": "Natural",
+    "voicePitch": "Tono",
+    "voicePitchUnit": "semitonos",
+    "voiceRobotAmount": "Efecto robot"
   },
   "colorPalette": {
     "title": "Color del Robot",
