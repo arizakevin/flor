@@ -17,6 +17,8 @@ import { healthReminderService } from "@/lib/healthReminders";
 import { useConfetti } from "@/hooks/useConfetti";
 import { useParentalLimits } from "@/hooks/useParentalLimits";
 import { useAISettings } from "@/lib/ai/config";
+import { useConversationLoop } from "@/hooks/useConversationLoop";
+import type { LoopEndReason } from "@/lib/conversationLoop";
 import { canUseRealtime } from "@/lib/ai/liveVoice";
 import {
   detectAchievements,
@@ -83,6 +85,17 @@ export default function InteractionArea({
     isSpeechRecognitionSupported,
   } = useAudio();
   const { toast, dismiss } = useToast();
+  // Hands-free conversation loop for the turn-based (non-realtime) voice path.
+  // Its handlers are assigned further down, once the functions they call exist.
+  const loopHandlers = useRef<{
+    turn: (text: string) => void;
+    end: (reason: LoopEndReason) => void;
+  }>({ turn: () => undefined, end: () => undefined });
+  const conversation = useConversationLoop({
+    lang: i18n.language === "es" ? "es-ES" : "en-US",
+    onTurn: (text) => loopHandlers.current.turn(text),
+    onEnd: (reason) => loopHandlers.current.end(reason),
+  });
   const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const preferences = usePreferences();
   const { triggerConfetti } = useConfetti();
@@ -317,6 +330,8 @@ export default function InteractionArea({
     (speaking: boolean) => {
       setIsSpeakingLocal(speaking);
       setIsSpeaking(speaking);
+      // The conversation loop never listens while Flor speaks
+      conversation.speakingChanged(speaking);
 
       // Clear thinking state when speaking starts, but respect sleeping state
       if (speaking) {
@@ -1455,10 +1470,28 @@ export default function InteractionArea({
     return true;
   }, [isSleeping, setIsSleeping, setRobotExpression, setResponseText, t]);
 
+  // Tell the conversation loop a reply is on screen (typed, preset or voice turn).
+  // A typed or preset message also enters the loop once Flor has answered.
+  const loopEpochRef = useRef(0);
+  const notifyLoopReply = useCallback(
+    (reply: string, epoch: number = loopEpochRef.current) => {
+      if (!conversation.supported || realtimeAvailable) return;
+      // A reply that arrives after the child ended the conversation must not restart it
+      if (!conversation.active && epoch !== loopEpochRef.current) return;
+      if (!conversation.active) conversation.start({ listen: false });
+      conversation.replyShown({
+        willSpeak: preferences.enableTTS && "speechSynthesis" in window,
+        textLength: reply.length,
+      });
+    },
+    [conversation, realtimeAvailable, preferences.enableTTS]
+  );
+
   // Handle manual text input from the form
   const handleManualInput = useCallback(
     async (text: string) => {
       if (!text.trim()) return;
+      const loopEpoch = loopEpochRef.current;
 
       // 1. If Realtime call is active, inject text directly
       if (realtimeAdapterRef.current?.isConnected()) {
@@ -1526,6 +1559,7 @@ export default function InteractionArea({
           triggerConfetti(primaryAchievement);
         }
 
+        notifyLoopReply(aiResponse, loopEpoch);
         speakWithRobotVoice(aiResponse);
       } catch (error) {
         toast({
@@ -1544,6 +1578,7 @@ export default function InteractionArea({
       }
     },
     [
+      notifyLoopReply,
       wakeForUserAction,
       i18n.language,
       realtimeAvailable,
@@ -1594,6 +1629,23 @@ export default function InteractionArea({
       setIsSleeping(false);
       setResponseText("");
       startRealtimeCall();
+      return;
+    }
+
+    // Hands-free conversation (turn-based path): one tap starts it, another ends it
+    if (conversation.supported && isSpeechRecognitionSupported) {
+      if (conversation.active) {
+        conversation.end("user");
+        return;
+      }
+      if (!wakeForUserAction()) {
+        return;
+      }
+      audioEffects.muteEffects();
+      setRobotExpression("listening");
+      setStatusMessage(t("robot.listening"));
+      setRobotStatus("processing");
+      conversation.start();
       return;
     }
 
@@ -1672,6 +1724,66 @@ export default function InteractionArea({
     const interval = setInterval(checkQuiet, 15000);
     return () => clearInterval(interval);
   }, [voiceState, preferences, stopRealtimeCall, toast, t]);
+
+  // Conversation loop handlers (assigned every render so they see fresh state)
+  loopHandlers.current = {
+    turn: async (text: string) => {
+      const status = planAwareLimits.getLimitStatus();
+      if (!status.canInteract) {
+        // Parent limit or quiet time reached mid-conversation: say so and end
+        setResponseText(
+          status.isQuietTime
+            ? t("robot.quietTimeAnnouncement")
+            : t("robot.limitReachedAnnouncement")
+        );
+        conversation.end("limit");
+        return;
+      }
+      await handleManualInput(text);
+      // No reply reached the loop (error or empty): go back to listening
+      if (conversation.loop.state === "thinking") conversation.replyFailed();
+    },
+    end: (reason: LoopEndReason) => {
+      loopEpochRef.current++;
+      audioEffects.unmuteEffects();
+      stopSpeaking();
+      if (reason === "limit") return; // the limit monitor puts Flor to sleep
+      if (reason === "denied") {
+        toast({
+          title: t("robot.micDeniedTitle"),
+          description: t("robot.micDenied"),
+          variant: "destructive",
+          duration: 6000,
+        });
+      } else if (reason === "error") {
+        toast({
+          title: t("toast.error"),
+          description: t("toast.speechError"),
+          variant: "destructive",
+          duration: 4000,
+        });
+      }
+      // Back to idle, like ending a live call
+      setRobotExpression("sleeping");
+      setStatusMessage(t("robot.sleeping"));
+      setRobotStatus("idle");
+      setIsSleeping(true);
+    },
+  };
+
+  // Show the listening state while the loop listens
+  useEffect(() => {
+    if (conversation.state === "listening") {
+      setRobotExpression("listening");
+      setStatusMessage(t("robot.listening"));
+      setRobotStatus("processing");
+    }
+  }, [conversation.state]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // If Flor falls asleep (parent limit or quiet time) the conversation ends
+  useEffect(() => {
+    if (conversation.active && isSleeping) conversation.end("limit");
+  }, [isSleeping, conversation]);
 
   // Vision functionality commented out for MVP
   const handleSeeButton = useCallback(async () => {
@@ -1818,6 +1930,7 @@ export default function InteractionArea({
         }
 
         // Have the robot speak the response
+        notifyLoopReply(aiResponse);
         speakWithRobotVoice(aiResponse);
       } catch (error) {
         debugError("Error processing transcript:", error);
@@ -1859,6 +1972,7 @@ export default function InteractionArea({
 
   const handleActivityButton = useCallback(
     async (topic: string) => {
+      const loopEpoch = loopEpochRef.current;
       // Realtime available: wake from sleep to handle activity via Realtime
       // Unauthenticated users who are sleeping: block interaction
       if (!(realtimeAvailable && preferences.enableTTS) && !wakeForUserAction()) {
@@ -2135,6 +2249,7 @@ export default function InteractionArea({
           triggerConfetti(primaryAchievement);
         }
 
+        notifyLoopReply(aiResponse, loopEpoch);
         speakWithRobotVoice(aiResponse);
       } catch (error) {
         toast({
@@ -2171,6 +2286,7 @@ export default function InteractionArea({
       voiceState,
       realtimeAvailable,
       startRealtimeCall,
+      notifyLoopReply,
     ]
   );
 
@@ -2615,7 +2731,12 @@ export default function InteractionArea({
           )}
 
           {/* Audio Wave Indicator for Listening (turn-based or Realtime) */}
-          {(isListening || voiceState === "active") && (
+          {conversation.active && conversation.interim && (
+            <div className="absolute bottom-10 right-3 max-w-[70%] rounded-md bg-background/90 px-2 py-1 text-xs italic text-muted-foreground shadow-sm">
+              {conversation.interim}
+            </div>
+          )}
+          {(isListening || voiceState === "active" || conversation.state === "listening") && (
             <div className="absolute bottom-3 right-3 flex space-x-1 items-end">
               {voiceState === "active" && (
                 <Badge
@@ -2677,7 +2798,8 @@ export default function InteractionArea({
           handleActivityButton={handleActivityButton}
           handleManualInput={handleManualInput}
           handleRepeat={handleRepeat}
-          isListening={isListening || voiceState === "active"}
+          isListening={isListening || voiceState === "active" || conversation.active}
+          conversationActive={conversation.active && voiceState !== "active"}
           isProcessing={isProcessing || voiceState === "connecting"}
           speechRecognitionSupported={isSpeechRecognitionSupported}
           setWakeUpTrigger={setWakeUpTrigger}

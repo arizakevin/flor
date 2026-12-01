@@ -95,7 +95,9 @@
     "processing": "Thinking...",
     "quietTimeActivity": "Quiet time",
     "suggestingCalm": "Finding something calm to do...",
-    "tellingStory": "Telling a story!"
+    "tellingStory": "Telling a story!",
+    "micDeniedTitle": "I can't hear you",
+    "micDenied": "Please allow the microphone for this site in your browser settings, then tap the mic again."
   },
   "controls": {
     "listen": "Listen",
@@ -119,7 +121,8 @@
     "stories": "Stories",
     "useTextInput": "Type a message",
     "hideTextInput": "Hide keyboard",
-    "send": "Send"
+    "send": "Send",
+    "endConversation": "End conversation"
   },
   "activities": {
     "math": "Math",

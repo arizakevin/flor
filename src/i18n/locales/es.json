@@ -95,7 +95,9 @@
     "processing": "Pensando...",
     "quietTimeActivity": "Hora de calma",
     "suggestingCalm": "Buscando algo tranquilo para hacer...",
-    "tellingStory": "¡Contando un cuento!"
+    "tellingStory": "¡Contando un cuento!",
+    "micDeniedTitle": "No puedo oírte",
+    "micDenied": "Por favor permite el micrófono para este sitio en los ajustes del navegador y toca el micrófono otra vez."
   },
   "controls": {
     "listen": "Escuchar",
@@ -119,7 +121,8 @@
     "stories": "Cuentos",
     "useTextInput": "Escribe un mensaje",
     "hideTextInput": "Ocultar teclado",
-    "send": "Enviar"
+    "send": "Enviar",
+    "endConversation": "Terminar conversación"
   },
   "activities": {
     "math": "Matemáticas",

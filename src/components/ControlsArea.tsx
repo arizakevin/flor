@@ -31,6 +31,8 @@ interface ControlsAreaProps {
   readonly kidName?: string | null;
   readonly canRepeat?: boolean;
   readonly isRealtimeActive?: boolean;
+  /** Hands-free conversation (turn-based voice) is running: the mic button ends it. */
+  readonly conversationActive?: boolean;
   readonly showTextInput?: boolean;
   readonly showPresetButtons?: boolean;
 }
@@ -43,6 +45,7 @@ export default function ControlsArea({
   handleRepeat,
   isListening,
   isProcessing,
+  conversationActive = false,
   speechRecognitionSupported = true,
   setWakeUpTrigger,
   limitStatus,
@@ -195,7 +198,7 @@ export default function ControlsArea({
       if (
         event.code === "Space" &&
         !isDisabled &&
-        !isProcessing &&
+        (!isProcessing || isListening) &&
         !isInputFocused &&
         !isCooldown
       ) {
@@ -248,7 +251,14 @@ export default function ControlsArea({
           >
             <Mic size={20} />
           </motion.div>
-          {isListening ? (
+          {conversationActive ? (
+            <>
+              <span className="hidden sm:inline">
+                {t("buttons.endConversation")} - {t("buttons.stopWithSpace")}
+              </span>
+              <span className="sm:hidden">{t("buttons.endConversation")}</span>
+            </>
+          ) : isListening ? (
             <>
               <span className="hidden sm:inline">
                 {t("robot.listening")} - {t("buttons.stopWithSpace")}
