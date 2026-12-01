@@ -91,7 +91,11 @@
       "message": "It's currently quiet time ({{startTime}} - {{endTime}}). Flor is sleeping, but you can adjust these hours in Settings > Usage & Time.",
       "settingsHint": "Click the gear icon to change quiet hours",
       "openSettings": "Open Settings"
-    }
+    },
+    "processing": "Thinking...",
+    "quietTimeActivity": "Quiet time",
+    "suggestingCalm": "Finding something calm to do...",
+    "tellingStory": "Telling a story!"
   },
   "controls": {
     "listen": "Listen",
@@ -215,7 +219,14 @@
     "missingName": "Name",
     "missingDateOfBirth": "Birthday",
     "completeProfile": "Complete Profile",
-    "dismissAlert": "Dismiss"
+    "dismissAlert": "Dismiss",
+    "enterName": "What's your name?",
+    "addName": "Add name",
+    "namePlaceholder": "Your name",
+    "save": "Save",
+    "cancel": "Cancel",
+    "welcome": "Hi, {{name}}!",
+    "edit": "Edit"
   },
   "settings": {
     "title": "Settings",
@@ -370,7 +381,9 @@
     "pinForgotErase": "Erase all data and start over",
     "pinEraseWord": "ERASE",
     "pinEraseConfirmTitle": "Are you sure?",
-    "pinEraseConfirmDescription": "This permanently deletes the child profile, memory, conversations, API key and PIN on this device. To confirm, type {{word}} below."
+    "pinEraseConfirmDescription": "This permanently deletes the child profile, memory, conversations, API key and PIN on this device. To confirm, type {{word}} below.",
+    "validationError": "Invalid input",
+    "hourlyExceedsDaily": "The hourly limit can't be higher than the daily limit."
   },
   "colorPalette": {
     "title": "Robot Color",
@@ -404,7 +417,9 @@
   },
   "camera": {
     "needed": "Camera needed!",
-    "allow": "Allow Camera"
+    "allow": "Allow Camera",
+    "feed": "Camera",
+    "reset": "Reset position"
   },
   "footer": {
     "madeWith": "Made with ❤️ for kids",
@@ -659,6 +674,9 @@
       "companyDescription": "A family-run company creating impactful educational solutions for the future.",
       "sourceCode": "Open source (MIT):",
       "copyright": "MIT License. Made with ❤️ for children worldwide."
+    },
+    "hero": {
+      "subtitle": "Your child's safe, educational, and fun AI companion."
     }
   },
   "legal": {
@@ -878,7 +896,8 @@
       "corsHint": "Ollama must allow this page to talk to it. Start it with this origin allowed:"
     },
     "useThis": "Use this",
-    "useHint": "Press \"Use this\" once it works to make it the engine Flor uses."
+    "useHint": "Press \"Use this\" once it works to make it the engine Flor uses.",
+    "inUse": "In use"
   },
   "safety": {
     "title": "Safety notes",
@@ -910,5 +929,22 @@
       "ai-check": "Found by AI check",
       "moderation": "Found by OpenAI moderation"
     }
+  },
+  "firstTimeQuietTime": {
+    "title": "Quiet time is on",
+    "message": "Flor rests from {{startTime}} to {{endTime}}. You can change these hours in Settings.",
+    "openSettings": "Open Settings"
+  },
+  "info": {
+    "parentsGuide": "Parents Guide"
+  },
+  "intelligence": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "expert": "Expert",
+    "unknown": "Still learning",
+    "confidence": "Confidence",
+    "interactions": "{{count}} chats so far"
   }
 }

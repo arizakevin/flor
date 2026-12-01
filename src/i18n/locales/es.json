@@ -91,7 +91,11 @@
       "message": "Actualmente es hora de silencio ({{startTime}} - {{endTime}}). Flor está durmiendo, pero puedes ajustar estas horas en Configuración > Uso y Tiempo.",
       "settingsHint": "Haz clic en el ícono de engranaje para cambiar las horas de silencio",
       "openSettings": "Abrir Configuración"
-    }
+    },
+    "processing": "Pensando...",
+    "quietTimeActivity": "Hora de calma",
+    "suggestingCalm": "Buscando algo tranquilo para hacer...",
+    "tellingStory": "¡Contando un cuento!"
   },
   "controls": {
     "listen": "Escuchar",
@@ -215,7 +219,14 @@
     "missingName": "Nombre",
     "missingDateOfBirth": "Cumpleaños",
     "completeProfile": "Completar Perfil",
-    "dismissAlert": "Descartar"
+    "dismissAlert": "Descartar",
+    "enterName": "¿Cómo te llamas?",
+    "addName": "Añadir nombre",
+    "namePlaceholder": "Tu nombre",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "welcome": "¡Hola, {{name}}!",
+    "edit": "Editar"
   },
   "settings": {
     "title": "Configuración",
@@ -370,7 +381,9 @@
     "pinForgotErase": "Borrar todos los datos y empezar de nuevo",
     "pinEraseWord": "BORRAR",
     "pinEraseConfirmTitle": "¿Estás seguro?",
-    "pinEraseConfirmDescription": "Esto elimina de forma permanente el perfil del niño, la memoria, las conversaciones, la clave de API y el PIN de este dispositivo. Para confirmar, escribe {{word}} abajo."
+    "pinEraseConfirmDescription": "Esto elimina de forma permanente el perfil del niño, la memoria, las conversaciones, la clave de API y el PIN de este dispositivo. Para confirmar, escribe {{word}} abajo.",
+    "validationError": "Valor no válido",
+    "hourlyExceedsDaily": "El límite por hora no puede ser mayor que el límite diario."
   },
   "colorPalette": {
     "title": "Color del Robot",
@@ -404,7 +417,9 @@
   },
   "camera": {
     "needed": "¡Cámara necesaria!",
-    "allow": "Permitir Cámara"
+    "allow": "Permitir Cámara",
+    "feed": "Cámara",
+    "reset": "Restablecer posición"
   },
   "footer": {
     "madeWith": "Hecho con ❤️ para niños",
@@ -659,6 +674,9 @@
       "companyDescription": "Una empresa familiar creando soluciones educativas impactantes para el futuro.",
       "sourceCode": "Código abierto (MIT):",
       "copyright": "Licencia MIT. Hecho con ❤️ para niños de todo el mundo."
+    },
+    "hero": {
+      "subtitle": "El compañero de IA seguro, educativo y divertido para tu hijo."
     }
   },
   "legal": {
@@ -878,7 +896,8 @@
       "corsHint": "Ollama debe permitir que esta página se comunique con él. Inícialo permitiendo este origen:"
     },
     "useThis": "Usar este",
-    "useHint": "Pulsa \"Usar este\" cuando funcione para que sea el motor que usa Flor."
+    "useHint": "Pulsa \"Usar este\" cuando funcione para que sea el motor que usa Flor.",
+    "inUse": "En uso"
   },
   "safety": {
     "title": "Notas de seguridad",
@@ -910,5 +929,22 @@
       "ai-check": "Detectado por la verificación de IA",
       "moderation": "Detectado por la moderación de OpenAI"
     }
+  },
+  "firstTimeQuietTime": {
+    "title": "Hora de calma activada",
+    "message": "Flor descansa de {{startTime}} a {{endTime}}. Puedes cambiar este horario en Ajustes.",
+    "openSettings": "Abrir Ajustes"
+  },
+  "info": {
+    "parentsGuide": "Guía para padres"
+  },
+  "intelligence": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado",
+    "expert": "Experto",
+    "unknown": "Aún aprendiendo",
+    "confidence": "Confianza",
+    "interactions": "{{count}} charlas hasta ahora"
   }
 }
