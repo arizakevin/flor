@@ -17,6 +17,7 @@ import { healthReminderService } from "@/lib/healthReminders";
 import { useConfetti } from "@/hooks/useConfetti";
 import { useParentalLimits } from "@/hooks/useParentalLimits";
 import { useAISettings } from "@/lib/ai/config";
+import { canUseRealtime } from "@/lib/ai/liveVoice";
 import {
   detectAchievements,
   getPrimaryAchievement,
@@ -88,11 +89,17 @@ export default function InteractionArea({
   const planAwareLimits = useParentalLimits();
   const getLimitStatusRef = useRef(planAwareLimits.getLimitStatus);
   getLimitStatusRef.current = planAwareLimits.getLimitStatus;
-  // Realtime voice needs the OpenAI engine and WebRTC support; with any other
-  // engine (or none) the turn-based flow with browser speech is used.
-  // Realtime voice is only available with the OpenAI engine.
-  const hasApiKey = useAISettings((s) => s.engine === "openai" && s.apiKey.length > 0);
-  const realtimeAvailable =    hasApiKey && typeof RTCPeerConnection !== "undefined" ? true : null;
+  // Live (realtime) voice is opt-in: OpenAI engine + key + the live-voice
+  // switch + WebRTC. Otherwise the turn-based text flow with the browser's free
+  // speech recognition and synthesis is used.
+  const realtimeAvailable = useAISettings((s) =>
+    canUseRealtime({
+      engine: s.engine,
+      apiKey: s.apiKey,
+      liveVoice: s.liveVoice,
+      hasWebRTC: typeof RTCPeerConnection !== "undefined",
+    })
+  );
   const voiceState = useVoiceStore((s) => s.state);
   const realtimeAdapterRef = useRef<RealtimeFlorAdapter | null>(null);
   const realtimeTranscriptRef = useRef<string>("");

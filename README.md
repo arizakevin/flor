@@ -60,9 +60,14 @@ recalled once it starts.
 ## Cost
 
 On-device and Ollama are free. With OpenAI or OpenRouter you pay the provider
-directly for what your child uses: text chat is inexpensive, while live voice
-costs noticeably more per minute. A spend limit on the key caps the worst case.
-Parents can also set daily and hourly interaction limits and quiet hours.
+directly for what your child uses. Text chat with the browser's free voice costs
+only fractions of a cent per message. **Live voice** (OpenAI Realtime, an opt-in
+switch in Settings, "AI & Data", off by default) is natural but costs roughly 2
+to 3 cents per minute of talking, so a short chat can add up quickly. Live voice
+hangs up after about 45 seconds of silence, caps each spoken answer and keeps
+the conversation short to limit the bill. A spend limit on the key caps the
+worst case. Parents can also set daily and hourly interaction limits and quiet
+hours.
 
 ## Safety notes for parents
 

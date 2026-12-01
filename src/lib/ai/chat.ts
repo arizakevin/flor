@@ -24,6 +24,9 @@ import { checkOutput, extractChildText, forceSoftLine, guardInput, guardOutput, 
 import { getEngine } from "./config";
 
 // Conversation summarization
+/** The stored summary is reused for this many turns before being rebuilt. */
+const SUMMARY_REFRESH_EVERY = 8;
+let summaryTurnsSinceRefresh = 0;
 const SUMMARIZE_THRESHOLD = 14; // Summarize when history exceeds this many messages
 const RECENT_MESSAGES_KEEP = 6; // Keep the last N messages verbatim
 
@@ -434,7 +437,18 @@ async function memoryChatCore(
   // Summarize older conversation history if it's too long
   let conversationSummary = "";
   if (messages.length > SUMMARIZE_THRESHOLD) {
-    const result = await summarizeConversationHistory(messages, language);
+    // Reuse the summary the client already stored instead of paying for a new
+    // one every turn; refresh it every SUMMARY_REFRESH_EVERY turns.
+    const stored = message.match(/\[SYSTEM: Previous conversation summary:\n([\s\S]*?)\]/)?.[1]?.trim();
+    const reuse = !!stored && summaryTurnsSinceRefresh < SUMMARY_REFRESH_EVERY;
+    let result: { summary: string; recentMessages: Array<{ role: string; content: string }> };
+    if (reuse) {
+      summaryTurnsSinceRefresh++;
+      result = { summary: stored as string, recentMessages: messages.slice(-RECENT_MESSAGES_KEEP) };
+    } else {
+      summaryTurnsSinceRefresh = 0;
+      result = await summarizeConversationHistory(messages, language);
+    }
     conversationSummary = result.summary;
     messages.length = 0;
     if (conversationSummary) {

@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
+import { useAISettings } from "@/lib/ai/config";
 import { scrollToTop } from "@/lib/scrollUtils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -87,6 +88,7 @@ export function SettingsDialog({
   const { toast } = useToast();
   const navigate = useNavigate();
   const preferences = usePreferences();
+  const liveVoiceOn = useAISettings((s) => s.engine === "openai" && s.liveVoice);
   const { clearConversationHistory, context } = useMemoryStore();
   const recentMessages = context.recentMessages;
 
@@ -549,7 +551,9 @@ export function SettingsDialog({
                   </div>
                 </div>
 
-                {/* Flor's Voice (Realtime) */}
+                {liveVoiceOn ? (
+                  <>
+
                 <div className="space-y-2">
                   <div className="space-y-1">
                     <Label htmlFor="preferredRealtimeVoice">
@@ -650,6 +654,12 @@ export function SettingsDialog({
                     </div>
                   )}
                 </div>
+                  </>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    {t("settings.voiceLiveOnlyNote", "Voice style settings apply to live voice only (OpenAI engine with live voice turned on in AI & Data).")}
+                  </p>
+                )}
 
                 {/* Reduce echo when Flor speaks (mute mic during AI speech) */}
                 <div className="space-y-2">

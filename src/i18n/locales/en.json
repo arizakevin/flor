@@ -390,7 +390,8 @@
     "voiceStyleNatural": "Natural",
     "voicePitch": "Pitch",
     "voicePitchUnit": "semitones",
-    "voiceRobotAmount": "Robot effect"
+    "voiceRobotAmount": "Robot effect",
+    "voiceLiveOnlyNote": "Voice style settings apply to live voice only (OpenAI engine with live voice turned on in AI & Data)."
   },
   "colorPalette": {
     "title": "Robot Color",
@@ -880,7 +881,9 @@
     "openai": {
       "title": "OpenAI key",
       "badge": "Best voice",
-      "description": "Uses your own OpenAI account. The only option with live, natural voice conversations. Billed to you by OpenAI."
+      "description": "Uses your own OpenAI account. The only option with live, natural voice conversations. Billed to you by OpenAI.",
+      "liveVoice": "Live voice (costs more)",
+      "liveVoiceHint": "Natural real-time conversation. Uses about 2-3 cents per minute of talking. Off: Flor uses the browser's free voice and the cheaper text model."
     },
     "openrouter": {
       "title": "OpenRouter or compatible service",

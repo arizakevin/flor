@@ -89,6 +89,12 @@ interface AISettingsState extends AIModelSettings {
   setWebLLM: (p: Partial<WebLLMSettings>) => void;
   /** OpenAI API key (engine "openai"). */
   apiKey: string;
+  /**
+   * Live (realtime) voice with OpenAI: natural, but costs more. Off by default:
+   * the OpenAI engine then uses the text model plus the browser's free voice.
+   */
+  liveVoice: boolean;
+  setLiveVoice: (v: boolean) => void;
   /** Send explicit temperature values (off by default; some models reject them). */
   sendTemperature: boolean;
   setSendTemperature: (v: boolean) => void;
@@ -96,6 +102,20 @@ interface AISettingsState extends AIModelSettings {
   forgetApiKey: () => void;
   setModels: (models: Partial<AIModelSettings>) => void;
   resetModels: () => void;
+}
+
+/**
+ * Migrate saved AI settings: v0 (key-only build) users who saved an OpenAI key
+ * keep using it; every older save gets liveVoice=false (cheap by default).
+ */
+export function migrateAISettings(
+  persisted: unknown,
+  version: number
+): Record<string, unknown> {
+  const p = { ...((persisted ?? {}) as Record<string, unknown>) };
+  if (version < 1) p.engine = p.apiKey ? "openai" : "none";
+  if (version < 2) p.liveVoice = false;
+  return p;
 }
 
 export const useAISettings = create<AISettingsState>()(
@@ -115,6 +135,8 @@ export const useAISettings = create<AISettingsState>()(
       webllm: { modelId: "" },
       setWebLLM: (p) => set((s) => ({ webllm: { ...s.webllm, ...p } })),
       apiKey: "",
+      liveVoice: false,
+      setLiveVoice: (liveVoice) => set({ liveVoice }),
       sendTemperature: false,
       setSendTemperature: (v) => set({ sendTemperature: v }),
       setApiKey: (key) => set({ apiKey: key.trim() }),
@@ -124,12 +146,9 @@ export const useAISettings = create<AISettingsState>()(
     }),
     {
       name: AI_SETTINGS_STORAGE_KEY,
-      version: 1,
-      // v0 (key-only build): anyone who already saved an OpenAI key keeps using it
-      migrate: (persisted) => {
-        const p = (persisted ?? {}) as Partial<AISettingsState>;
-        return { ...p, engine: p.apiKey ? "openai" : "none" } as AISettingsState;
-      },
+      version: 2,
+      migrate: (persisted, version) =>
+        migrateAISettings(persisted, version) as unknown as AISettingsState,
       // Deep-merge nested engine settings so new fields keep their defaults
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<AISettingsState>;

@@ -387,6 +387,15 @@ function OpenAIPanel() {
         </Button>
       </div>
       <StatusLine status={status} />
+      <div className="flex items-start justify-between gap-4 rounded-md border p-3">
+        <div className="space-y-1">
+          <Label htmlFor="liveVoice" className="text-sm">
+            {t("engine.openai.liveVoice")}
+          </Label>
+          <p className="text-xs text-muted-foreground">{t("engine.openai.liveVoiceHint")}</p>
+        </div>
+        <Switch id="liveVoice" checked={s.liveVoice} onCheckedChange={s.setLiveVoice} />
+      </div>
       <UseButton
         id="openai"
         canUse={canUse}

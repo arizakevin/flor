@@ -7,6 +7,12 @@ import { usePreferences } from "@/lib/preferences";
 import workletUrl from "./pitchShifter.worklet.ts?worker&url";
 import { RobotVoiceChain } from "./robotVoiceChain";
 import {
+  LIVE_IDLE_HANGUP_MS,
+  LIVE_MAX_OUTPUT_TOKENS,
+  LIVE_MAX_TURNS,
+  shouldIgnoreTranscript,
+} from "@/lib/ai/liveVoice";
+import {
   decideAudioPath,
   normalizeVoiceSettings,
   type VoiceSettings,
@@ -59,6 +65,9 @@ export class RealtimeFlorAdapter {
   private voiceSettings: VoiceSettings = normalizeVoiceSettings({});
   private unsubscribePrefs: (() => void) | null = null;
   private chainBusy = false;
+  // Cost control: hang up when idle, keep the conversation short
+  private idleTimer: ReturnType<typeof setTimeout> | null = null;
+  private itemIds: string[] = [];
   /**
    * Safety layer: the model only answers after the child's transcript passed
    * the input check (server VAD does not auto-create responses). Falls back to
@@ -116,6 +125,9 @@ export class RealtimeFlorAdapter {
     this.pc = null;
     for (const t of this.localStream?.getTracks() ?? []) t.stop();
     this.localStream = null;
+    if (this.idleTimer) clearTimeout(this.idleTimer);
+    this.idleTimer = null;
+    this.itemIds = [];
     this.unsubscribePrefs?.();
     this.unsubscribePrefs = null;
     this.chain?.dispose();
@@ -174,6 +186,7 @@ export class RealtimeFlorAdapter {
   sendTextMessage(text: string): boolean {
     if (!this.dc || this.dc.readyState !== "open") return false;
 
+    this.bumpIdle();
     // Safety layer: a matching typed message gets the fixed reply, not the model
     const blocked = guardInput(text, this.guardContext());
     if (blocked) {
@@ -342,12 +355,50 @@ export class RealtimeFlorAdapter {
                 type: "server_vad",
                 create_response: false,
                 interrupt_response: true,
+                // Less sensitive than the default (0.5) so background noise
+                // does not trigger paid turns
+                threshold: 0.7,
+                silence_duration_ms: 700,
+                prefix_padding_ms: 300,
               },
             },
           },
         },
       }),
     );
+
+    // Cost control: cap every spoken answer. Sent separately so an unknown
+    // field in one update cannot undo the others.
+    this.dc.send(
+      JSON.stringify({
+        type: "session.update",
+        session: { type: "realtime", max_output_tokens: LIVE_MAX_OUTPUT_TOKENS },
+      }),
+    );
+    this.bumpIdle();
+  }
+
+  /** Hang up after a quiet spell; the next tap reconnects. */
+  private bumpIdle(): void {
+    if (this.idleTimer) clearTimeout(this.idleTimer);
+    this.idleTimer = setTimeout(() => {
+      this.idleTimer = null;
+      this.stop();
+    }, LIVE_IDLE_HANGUP_MS);
+  }
+
+  /** Remember conversation items and delete the oldest beyond ~8 turns. */
+  private trackItem(id: string | undefined): void {
+    if (!id || this.itemIds.includes(id)) return;
+    this.itemIds.push(id);
+  }
+
+  private pruneConversation(): void {
+    const max = LIVE_MAX_TURNS * 2;
+    while (this.itemIds.length > max && this.dc?.readyState === "open") {
+      const id = this.itemIds.shift() as string;
+      this.dc.send(JSON.stringify({ type: "conversation.item.delete", item_id: id }));
+    }
   }
 
   private setupDataChannel(dc: RTCDataChannel): void {
@@ -374,7 +425,15 @@ export class RealtimeFlorAdapter {
       }
       case "response.done":
         this.currentResponseId = null;
+        this.bumpIdle();
+        this.pruneConversation();
         break;
+      case "conversation.item.added":
+      case "conversation.item.created": {
+        const item = (msg as { item?: { id?: string } }).item;
+        this.trackItem(item?.id);
+        break;
+      }
       // GA renamed response.audio_transcript.* to response.output_audio_transcript.*;
       // both names are handled.
       case "response.output_audio_transcript.delta":
@@ -399,6 +458,12 @@ export class RealtimeFlorAdapter {
         this.callbacks.onTranscript({ role: "user", text: transcript, isFinal: true });
         if (this.pendingTurnTimer) clearTimeout(this.pendingTurnTimer);
         this.pendingTurnTimer = null;
+        this.bumpIdle();
+        // Too short or just noise: no paid response for it
+        if (shouldIgnoreTranscript(transcript)) {
+          this.fallbackFired = false;
+          break;
+        }
         // Safety layer: check what the child said before the model answers
         const blocked = guardInput(transcript, this.guardContext());
         if (blocked) {
@@ -416,6 +481,7 @@ export class RealtimeFlorAdapter {
       }
       case "input_audio_buffer.speech_started":
         this.callbacks.onAudioLevel?.(0.7, "user");
+        this.bumpIdle();
         break;
       case "input_audio_buffer.speech_stopped":
         this.callbacks.onAudioLevel?.(0, "user");
@@ -444,6 +510,11 @@ export class RealtimeFlorAdapter {
         // matching transcript is then cancelled and replaced (best effort).
         if (/turn_detection|create_response/i.test(errorMsg)) {
           this.manualResponses = false;
+          break;
+        }
+        // Optional cost controls the session may not accept, or items already gone
+        if (/max_output_tokens|threshold|silence_duration|prefix_padding|item_id|item.*not found/i.test(errorMsg)) {
+          console.warn("Realtime option ignored:", errorMsg);
           break;
         }
         if (!isBenignCancel) {
