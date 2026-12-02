@@ -1550,6 +1550,8 @@ export default function InteractionArea({
           kidName: preferences.kidName || undefined,
         });
 
+        // The child ended the conversation while Flor was thinking: drop the reply
+        if (loopEpoch !== loopEpochRef.current) return;
         setResponseText(aiResponse);
         setRobotExpression("happy");
 
@@ -1571,10 +1573,13 @@ export default function InteractionArea({
       } finally {
         setIsProcessing(false);
         setRobotStatus("idle");
-        setTimeout(() => {
-          setRobotExpression("normal");
-          setStatusMessage(t("robot.ready"));
-        }, 3000);
+        // Don't wake Flor back up if the conversation was ended meanwhile
+        if (loopEpoch === loopEpochRef.current) {
+          setTimeout(() => {
+            setRobotExpression("normal");
+            setStatusMessage(t("robot.ready"));
+          }, 3000);
+        }
       }
     },
     [
@@ -2234,6 +2239,8 @@ export default function InteractionArea({
           throw new Error("Empty response from AI for topic");
         }
 
+        // The child ended the conversation while Flor was thinking: drop the reply
+        if (loopEpoch !== loopEpochRef.current) return;
         setResponseText(aiResponse);
         setRobotExpression("happy");
 
@@ -2264,10 +2271,13 @@ export default function InteractionArea({
         setIsProcessing(false);
         setRobotStatus("idle");
 
-        setTimeout(() => {
-          setRobotExpression("normal");
-          setStatusMessage(t("robot.ready"));
-        }, 5000);
+        // Don't wake Flor back up if the conversation was ended meanwhile
+        if (loopEpoch === loopEpochRef.current) {
+          setTimeout(() => {
+            setRobotExpression("normal");
+            setStatusMessage(t("robot.ready"));
+          }, 5000);
+        }
       }
     },
     [

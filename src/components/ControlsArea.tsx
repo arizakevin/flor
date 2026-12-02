@@ -144,8 +144,8 @@ export default function ControlsArea({
   };
 
   const handleListenClick = useCallback(() => {
-    // Prevent clicking during cooldown
-    if (isCooldown) {
+    // Prevent clicking during cooldown (ending a conversation always works)
+    if (isCooldown && !conversationActive) {
       return;
     }
 
@@ -167,7 +167,7 @@ export default function ControlsArea({
     }
 
     handleListen();
-  }, [unlockIOSAudio, setWakeUpTrigger, handleListen, isCooldown, isListening]);
+  }, [unlockIOSAudio, setWakeUpTrigger, handleListen, isCooldown, isListening, conversationActive]);
 
   const handleActivityClick = useCallback(
     (topic: string) => {
@@ -193,6 +193,18 @@ export default function ControlsArea({
           activeElement.tagName === "TEXTAREA" ||
           activeElement.getAttribute("contenteditable") === "true");
 
+      // During a hands-free conversation, Space or Escape always ends it,
+      // even while Flor is thinking or speaking
+      if (
+        conversationActive &&
+        !isInputFocused &&
+        (event.code === "Space" || event.key === "Escape")
+      ) {
+        event.preventDefault();
+        handleListen();
+        return;
+      }
+
       // Only trigger if space key is pressed, no input is focused, and not disabled
       // Allow both starting and stopping listening with space bar
       if (
@@ -215,7 +227,7 @@ export default function ControlsArea({
     return () => {
       document.removeEventListener("keydown", handleKeyPress);
     };
-  }, [isDisabled, isProcessing, isCooldown, handleListenClick]);
+  }, [isDisabled, isProcessing, isListening, isCooldown, handleListenClick, conversationActive, handleListen]);
 
   return (
     <div className="mx-auto rounded-xl max-w-[736px] w-full px-2 sm:px-4">
@@ -229,10 +241,11 @@ export default function ControlsArea({
             px-3 sm:px-4 py-2 sm:py-3 rounded-xl shadow-lg flex items-center justify-center text-base sm:text-lg font-semibold transition-all`}
           onClick={handleListenClick}
           disabled={
-            (isProcessing && !isListening) ||
-            !speechRecognitionSupported ||
-            isDisabled ||
-            isCooldown
+            !conversationActive &&
+            ((isProcessing && !isListening) ||
+              !speechRecognitionSupported ||
+              isDisabled ||
+              isCooldown)
           }
           size="lg"
           title={getButtonTitle()}
